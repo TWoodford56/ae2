@@ -1,3 +1,4 @@
+import 'package:ae2/components/bottom_bar.dart';
 import 'package:flutter/material.dart';
 
 class favourite extends StatefulWidget {
@@ -10,6 +11,9 @@ class favourite extends StatefulWidget {
 class _favouriteState extends State<favourite> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: Text('Favourites')));
+    return Scaffold(
+      appBar: AppBar(title: Text('Favourites')),
+      bottomNavigationBar: const BottomBar(currentIndex: 2),
+    );
   }
 }
