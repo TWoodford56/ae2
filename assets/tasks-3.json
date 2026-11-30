@@ -1,0 +1,17 @@
+[
+  {
+    "title": "AE1",
+    "course": "Object Oriented Design",
+    "duedate": "04/11/26",
+    "setdate": "04/09/26",
+    "marked": "True",
+    "marksavailable": 100,
+    "marksacheived": 68,
+    "visible": "True",
+    "description": "Create a petstore app allowing you to control stock and sell products using the OOD principles you have learned this semester",
+    "feedback": "CR001",
+    "materials": [
+      "assets/pdfs/LCSCI5205 Object-Oriented Design AE1 FS 2025-26.pdf"
+    ]
+  }
+]
