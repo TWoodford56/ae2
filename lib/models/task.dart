@@ -1,5 +1,6 @@
 class Task {
   final String title;
+  final String lecturer;
   final String course;
   final String duedate;
   final String setdate;
@@ -12,6 +13,7 @@ class Task {
   final List<String> materials;
   Task({
     required this.title,
+    required this.lecturer,
     required this.course,
     required this.duedate,
     required this.setdate,
@@ -26,6 +28,7 @@ class Task {
   factory Task.fromJson(Map<String, dynamic> json) {
     return Task(
       title: json['title'] as String,
+      lecturer: json['lecturer'] as String,
       course: json['course'] as String,
       duedate: json['duedate'] as String,
       setdate: json['setdate'] as String,
