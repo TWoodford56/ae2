@@ -14,7 +14,7 @@ class TaskDetails extends StatelessWidget {
           children: [
             TaskCard(task: task, isDetails: true), //change
             Text(
-              'Task Gallery',
+              'Task Documents',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             SizedBox(

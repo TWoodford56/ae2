@@ -11,7 +11,13 @@ class TaskCard extends StatelessWidget {
     return Card(
       child: ExpansionTile(
         title: Text(task.title),
-        subtitle: Text('Course: ${task.course}'),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("Due Date: ${task.duedate}"),
+            Text("Course: ${task.course}"),
+          ],
+        ),
         leading: const CircleAvatar(child: Icon(Icons.assignment)),
         children: [
           Container(
@@ -23,12 +29,6 @@ class TaskCard extends StatelessWidget {
                   text: TextSpan(
                     style: DefaultTextStyle.of(context).style,
                     children: [
-                      TextSpan(
-                        text: 'Duration:',
-                        style: Theme.of(context).textTheme.labelLarge!
-                            .copyWith(fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(text: '${task.duedate}:\n'),
                       TextSpan(
                         text: 'Description: ',
                         style: Theme.of(context).textTheme.labelLarge!
@@ -42,10 +42,6 @@ class TaskCard extends StatelessWidget {
                     ? Text("")
                     : TextButton(
                         onPressed: () {
-                          //change
-                          //change
-                          //Take to the task details screen
-                          //use Navigator
                           Navigator.push(
                             context,
                             MaterialPageRoute(
