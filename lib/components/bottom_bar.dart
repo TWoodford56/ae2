@@ -5,7 +5,7 @@ class BottomBar extends StatelessWidget {
 
   const BottomBar({super.key, required this.currentIndex});
 
-  static const List<String> _routes = ['/home', '/tasks', '/favourite'];
+  static const List<String> _routes = ['/home', '/tasks', '/calendar'];
 
   @override
   Widget build(BuildContext context) {
@@ -17,8 +17,8 @@ class BottomBar extends StatelessWidget {
         BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
         BottomNavigationBarItem(icon: Icon(Icons.save), label: 'Tasks'),
         BottomNavigationBarItem(
-          icon: Icon(Icons.favorite_sharp),
-          label: 'Favourites',
+          icon: Icon(Icons.calendar_month),
+          label: 'Calendar',
         ),
       ],
       onTap: (index) {

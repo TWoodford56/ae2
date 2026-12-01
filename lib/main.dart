@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 //reference: to run
 //flutter pub add provider
 //flutter pub add http
+//flutter pub add table_calendar
 
 void main() {
   runApp(
