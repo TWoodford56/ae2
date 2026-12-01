@@ -1,16 +1,31 @@
 import 'package:ae2/models/task.dart';
 import 'package:ae2/Pages/task_details.dart';
 import 'package:flutter/material.dart';
+import 'package:ae2/helpers/helpers.dart';
 
 class TaskCard extends StatelessWidget {
-  const TaskCard({super.key, required this.task, this.isDetails = false});
+  const TaskCard({
+    super.key,
+    required this.task,
+    this.isDetails = false,
+    required this.helpers,
+  });
   final Task task;
   final bool isDetails;
+  final Helpers helpers;
+
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Color(helpers.colourSelect(task)),
       child: ExpansionTile(
-        title: Text(task.title),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(task.title),
+            Text("${task.marksacheived.toString()}/${task.marksavailable}"),
+          ],
+        ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

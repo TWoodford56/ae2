@@ -4,6 +4,7 @@ class Task {
   final String course;
   final String duedate;
   final String setdate;
+  final String submitted;
   final String marked;
   final int marksavailable;
   final int marksacheived;
@@ -17,6 +18,7 @@ class Task {
     required this.course,
     required this.duedate,
     required this.setdate,
+    required this.submitted,
     required this.marked,
     required this.marksavailable,
     required this.marksacheived,
@@ -32,6 +34,7 @@ class Task {
       course: json['course'] as String,
       duedate: json['duedate'] as String,
       setdate: json['setdate'] as String,
+      submitted: json['submitted'] as String,
       marked: json['marked'] as String,
       marksavailable: json['marksavailable'] as int,
       marksacheived: json['marksacheived'] as int,
