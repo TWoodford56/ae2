@@ -1,4 +1,4 @@
-import 'package:ae2/Pages/favourite.dart';
+import 'package:ae2/Pages/calendar.dart';
 import 'package:ae2/Pages/tasks_screen.dart';
 import 'package:ae2/Pages/home_screen.dart';
 import 'package:ae2/providers/task_provider.dart';
@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/home': ((context) => home()),
         '/tasks': ((context) => tasks()),
-        '/favourite': ((context) => favourite()),
+        '/calendar': ((context) => calendar()),
       },
       home: home(),
     );
