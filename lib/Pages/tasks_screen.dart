@@ -1,5 +1,6 @@
 import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/components/task_card.dart';
+import 'package:ae2/helpers/helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:ae2/providers/task_provider.dart';
 import 'package:provider/provider.dart';
@@ -28,7 +29,7 @@ class _tasksState extends State<tasks> {
           itemCount: taskData.taskList.length,
           itemBuilder: (context, index) {
             final task = taskData.taskList[index];
-            return TaskCard(task: task);
+            return TaskCard(task: task, helpers: Helpers());
           },
         ),
       ),

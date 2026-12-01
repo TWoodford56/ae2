@@ -5,6 +5,7 @@
   "course": "Object Oriented Design",
   "duedate": "29/10/25",
   "setdate": "08/09/25",
+  "submitted": "True",
   "marked": "True",
   "marksavailable": 100,
   "marksacheived": 68,
@@ -19,8 +20,9 @@
   "title": "AE2",
   "lecturer": "Waleed Iqbal",
   "course": "Object Oriented Design",
-  "duedate": "03/12/25",
+  "duedate": "03/12/26",
   "setdate": "08/09/25",
+  "submitted": "False",
   "marked": "False",
   "marksavailable": 100,
   "marksacheived": 0,
@@ -31,4 +33,5 @@
     "assets/pdfs/LCSCI5205 Object-Oriented Design AE2 FS 2025-26.pdf"
   ]
 }
+
 ]

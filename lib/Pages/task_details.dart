@@ -1,4 +1,5 @@
 import 'package:ae2/components/task_card.dart';
+import 'package:ae2/helpers/helpers.dart';
 import 'package:ae2/models/task.dart';
 import 'package:flutter/material.dart';
 
@@ -12,7 +13,7 @@ class TaskDetails extends StatelessWidget {
       body: Container(
         child: Column(
           children: [
-            TaskCard(task: task, isDetails: true), //change
+            TaskCard(task: task, isDetails: true, helpers: Helpers()), //change
             Text(
               'Task Documents',
               style: Theme.of(context).textTheme.headlineSmall,
