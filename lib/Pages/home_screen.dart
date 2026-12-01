@@ -1,4 +1,8 @@
+import 'package:ae2/components/bottom_bar.dart';
+import 'package:ae2/components/task_card.dart';
 import 'package:flutter/material.dart';
+import 'package:ae2/providers/task_provider.dart';
+import 'package:provider/provider.dart';
 
 class home extends StatefulWidget {
   const new({super.key});
@@ -9,7 +13,26 @@ class home extends StatefulWidget {
 
 class _homeState extends State<home> {
   @override
+  void initState() {
+    Provider.of<TaskProvider>(context, listen: false).loadTasks(context);
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: Text('Home')));
+    final taskData = Provider.of<TaskProvider>(context);
+    return Scaffold(
+      appBar: AppBar(title: Text('Home')),
+      body: Center(
+        child: ListView.builder(
+          itemCount: taskData.taskList.length,
+          itemBuilder: (context, index) {
+            final task = taskData.taskList[index];
+            return TaskCard(task: task);
+          },
+        ),
+      ),
+      bottomNavigationBar: const BottomBar(currentIndex: 0),
+    );
   }
 }
