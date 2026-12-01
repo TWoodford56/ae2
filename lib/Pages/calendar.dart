@@ -1,18 +1,18 @@
 import 'package:ae2/components/bottom_bar.dart';
 import 'package:flutter/material.dart';
 
-class favourite extends StatefulWidget {
+class calendar extends StatefulWidget {
   const new({super.key});
 
   @override
-  State<favourite> createState() => _favouriteState();
+  State<calendar> createState() => _calendarState();
 }
 
-class _favouriteState extends State<favourite> {
+class _calendarState extends State<calendar> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Favourites')),
+      appBar: AppBar(title: Text('Calendar')),
       bottomNavigationBar: const BottomBar(currentIndex: 2),
     );
   }
