@@ -13,10 +13,35 @@ class tasks extends StatefulWidget {
 }
 
 class _tasksState extends State<tasks> {
+  final Set<String> _collapsed = {};
+
   @override
   void initState() {
     Provider.of<TaskProvider>(context, listen: false).loadTasks(context);
     super.initState();
+  }
+
+  Widget _sectionHeader(BuildContext context, String title, int count) {
+    final isCollapsed = _collapsed.contains(title);
+    return InkWell(
+      onTap: () => setState(() {
+        isCollapsed ? _collapsed.remove(title) : _collapsed.add(title);
+      }),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                '$title ($count)',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            Icon(isCollapsed ? Icons.expand_more : Icons.expand_less),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -24,14 +49,21 @@ class _tasksState extends State<tasks> {
     final taskData = Provider.of<TaskProvider>(context);
     return Scaffold(
       appBar: AppBar(title: Text('Tasks')),
-      body: Center(
-        child: ListView.builder(
-          itemCount: taskData.taskList.length,
-          itemBuilder: (context, index) {
-            final task = taskData.taskList[index];
-            return TaskCard(task: task, helpers: Helpers());
-          },
-        ),
+      body: ListView(
+        children: [
+          _sectionHeader(context, 'Due', taskData.dueList.length),
+          if (!_collapsed.contains('Due'))
+            for (final task in taskData.dueList)
+              TaskCard(task: task, helpers: Helpers()),
+          _sectionHeader(context, 'Overdue', taskData.overdueList.length),
+          if (!_collapsed.contains('Overdue'))
+            for (final task in taskData.overdueList)
+              TaskCard(task: task, helpers: Helpers()),
+          _sectionHeader(context, 'Submitted', taskData.submittedList.length),
+          if (!_collapsed.contains('Submitted'))
+            for (final task in taskData.submittedList)
+              TaskCard(task: task, helpers: Helpers()),
+        ],
       ),
       bottomNavigationBar: const BottomBar(currentIndex: 1),
     );

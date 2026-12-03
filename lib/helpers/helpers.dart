@@ -1,7 +1,6 @@
 import 'package:ae2/models/task.dart';
 
 class Helpers {
-  /// Parses dates in "dd/MM/yy" (or "dd/MM/yyyy") format.
   DateTime parseDate(String date) {
     final parts = date.split('/');
     final day = int.parse(parts[0]);
@@ -17,12 +16,23 @@ class Helpers {
   }
 
   int colourSelect(Task task) {
+    switch (taskSort(task)) {
+      case "Submitted":
+        return 0xFF68A985;
+      case "Overdue":
+        return 0xFFD97979;
+      default:
+        return 0xFF7188C4;
+    }
+  }
+
+  String taskSort(Task task) {
     if (task.submitted == "True") {
-      return 0xFF16A34A;
+      return "Submitted";
     } else if (parseDate(task.duedate).isBefore(DateTime.now())) {
-      return 0xFFDC2626;
+      return "Overdue";
     } else {
-      return 0xFFB0B0B0;
+      return "Due";
     }
   }
 }

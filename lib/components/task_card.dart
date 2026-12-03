@@ -16,9 +16,17 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final outline = Color(helpers.colourSelect(task));
     return Card(
-      color: Color(helpers.colourSelect(task)),
+      color: Color(0xFFFFFFFF),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: outline, width: 4),
+      ),
       child: ExpansionTile(
+        shape: const Border(),
+        collapsedShape: const Border(),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -33,7 +41,10 @@ class TaskCard extends StatelessWidget {
             Text("Course: ${task.course}"),
           ],
         ),
-        leading: const CircleAvatar(child: Icon(Icons.assignment)),
+        leading: CircleAvatar(
+          child: const Icon(Icons.assignment),
+          backgroundColor: outline,
+        ),
         children: [
           Container(
             alignment: Alignment.center,
