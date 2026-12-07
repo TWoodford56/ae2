@@ -1,5 +1,10 @@
 import 'package:ae2/components/bottom_bar.dart';
+import 'package:ae2/Pages/task_details.dart';
+import 'package:ae2/helpers/helpers.dart';
+import 'package:ae2/models/task.dart';
+import 'package:ae2/providers/task_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class calendar extends StatefulWidget {
@@ -14,6 +19,33 @@ class _calendarState extends State<calendar> {
   DateTime _focusedDay = DateTime.now();
   DateTime _selectedDay = DateTime.now();
 
+  bool _checkedTasks = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (!_checkedTasks) {
+      _checkedTasks = true;
+
+      final taskData = Provider.of<TaskProvider>(context, listen: false);
+
+      if (taskData.taskList.isEmpty) {
+        taskData.loadTasks(context);
+      }
+    }
+  }
+
+  // Find tasks due on a particular date.
+  List<Task> _tasksForDay(DateTime day, List<Task> tasks) {
+    final helpers = Helpers();
+
+    return tasks.where((task) {
+      return task.visible == 'True' &&
+          isSameDay(day, helpers.parseDate(task.duedate));
+    }).toList();
+  }
+
   String _dateLabel(DateTime day) {
     return '${day.day}/${day.month}/${day.year}';
   }
@@ -21,6 +53,9 @@ class _calendarState extends State<calendar> {
   @override
   Widget build(BuildContext context) {
     final primary = Theme.of(context).colorScheme.primary;
+    final taskData = Provider.of<TaskProvider>(context);
+
+    final selectedTasks = _tasksForDay(_selectedDay, taskData.taskList);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Calendar')),
@@ -31,7 +66,7 @@ class _calendarState extends State<calendar> {
           Card(
             color: Colors.white,
             elevation: 0,
-            child: TableCalendar(
+            child: TableCalendar<Task>(
               firstDay: DateTime(2000, 1, 1),
               lastDay: DateTime(2100, 12, 31),
               focusedDay: _focusedDay,
@@ -61,6 +96,10 @@ class _calendarState extends State<calendar> {
                   shape: BoxShape.circle,
                 ),
               ),
+
+              eventLoader: (day) {
+                return _tasksForDay(day, taskData.taskList);
+              },
 
               selectedDayPredicate: (day) {
                 return isSameDay(_selectedDay, day);
@@ -94,7 +133,30 @@ class _calendarState extends State<calendar> {
 
           const SizedBox(height: 8),
 
-          const Text('Task list will appear here.'),
+          if (selectedTasks.isEmpty) const Text('No tasks due on this date.'),
+
+          for (final task in selectedTasks)
+            Card(
+              color: Colors.white,
+              elevation: 0,
+              child: ListTile(
+                leading: Icon(
+                  Icons.assignment,
+                  color: Color(Helpers().colourSelect(task)),
+                ),
+                title: Text(task.title),
+                subtitle: Text(task.course),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => TaskDetails(task: task),
+                    ),
+                  );
+                },
+              ),
+            ),
         ],
       ),
 
