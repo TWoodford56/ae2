@@ -1,4 +1,5 @@
 class Task {
+  final String? id;
   final String title;
   final String lecturer;
   final String course;
@@ -14,6 +15,7 @@ class Task {
   final List<String> materials;
   final bool isPersonal;
   Task({
+    this.id,
     required this.title,
     required this.lecturer,
     required this.course,
@@ -29,22 +31,77 @@ class Task {
     required this.materials,
     this.isPersonal = false,
   });
-  factory Task.fromJson(Map<String, dynamic> json) {
+
+  factory Task.fromJson(Map<String, dynamic> json, {String? id}) {
+    String flag(dynamic v, String fallback) {
+      if (v is bool) return v ? 'True' : 'False';
+      if (v is String) return v;
+      return fallback;
+    }
+
     return Task(
-      title: json['title'] as String,
-      lecturer: json['lecturer'] as String,
-      course: json['course'] as String,
-      duedate: json['duedate'] as String,
-      setdate: json['setdate'] as String,
-      submitted: json['submitted'] as String,
-      marked: json['marked'] as String,
-      marksavailable: json['marksavailable'] as int,
-      marksacheived: json['marksacheived'] as int,
-      visible: json['visible'] as String,
-      description: json['description'] as String,
-      feedback: json['feedback'] as String,
-      materials: List<String>.from(json['materials'] as List),
+      id: id,
+      title: json['title'] as String? ?? '',
+      lecturer: json['lecturer'] as String? ?? '',
+      course: json['course'] as String? ?? '',
+      duedate: json['duedate'] as String? ?? '',
+      setdate: json['setdate'] as String? ?? '',
+      submitted: flag(json['submitted'], 'False'),
+      marked: flag(json['marked'], 'False'),
+      marksavailable:
+          ((json['marksavailable'] ?? json['marksAvailable']) as num?)
+              ?.toInt() ??
+          0,
+      marksacheived:
+          ((json['marksAchieved'] ?? json['marksacheived']) as num?)?.toInt() ??
+          0,
+      visible: flag(json['visible'], 'True'),
+      description: json['description'] as String? ?? '',
+      feedback: json['feedback'] as String? ?? '',
+      materials: List<String>.from(json['materials'] as List? ?? const []),
       isPersonal: json['isPersonal'] == true,
     );
   }
+
+  Map<String, dynamic> toJson() => {
+    'title': title,
+    'lecturer': lecturer,
+    'course': course,
+    'duedate': duedate,
+    'setdate': setdate,
+    'submitted': submitted == 'True',
+    'marked': marked == 'True',
+    'marksavailable': marksavailable,
+    'marksAchieved': marksacheived,
+    'visible': visible == 'True',
+    'description': description,
+    'feedback': feedback,
+    'materials': materials,
+    'isPersonal': isPersonal,
+  };
+
+  Task copyWith({String? id, String? submitted}) => Task(
+    id: id ?? this.id,
+    title: title,
+    lecturer: lecturer,
+    course: course,
+    duedate: duedate,
+    setdate: setdate,
+    submitted: submitted ?? this.submitted,
+    marked: marked,
+    marksavailable: marksavailable,
+    marksacheived: marksacheived,
+    visible: visible,
+    description: description,
+    feedback: feedback,
+    materials: materials,
+    isPersonal: isPersonal,
+  );
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is Task && id != null && other.id == id);
+
+  @override
+  int get hashCode => id?.hashCode ?? identityHashCode(this);
 }

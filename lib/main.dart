@@ -1,4 +1,5 @@
 import 'package:ae2/Pages/calendar.dart';
+import 'package:ae2/Pages/login_page.dart';
 import 'package:ae2/Pages/tasks_screen.dart';
 import 'package:ae2/Pages/home_screen.dart';
 import 'package:ae2/providers/task_provider.dart';
@@ -33,7 +34,7 @@ class MyApp extends StatelessWidget {
         '/tasks': ((context) => tasks()),
         '/calendar': ((context) => calendar()),
       },
-      home: home(),
+      home: LoginPage(),
     );
   }
 }

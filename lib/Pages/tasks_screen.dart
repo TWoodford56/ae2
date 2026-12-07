@@ -1,3 +1,4 @@
+import 'package:ae2/Pages/add_task.dart';
 import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/components/task_card.dart';
 import 'package:ae2/helpers/helpers.dart';
@@ -64,6 +65,14 @@ class _tasksState extends State<tasks> {
             for (final task in taskData.submittedList)
               TaskCard(task: task, helpers: Helpers()),
         ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const AddTaskScreen()),
+        ),
+        icon: const Icon(Icons.add),
+        label: const Text('Add task'),
       ),
       bottomNavigationBar: const BottomBar(currentIndex: 1),
     );
