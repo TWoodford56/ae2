@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/Pages/task_details.dart';
 import 'package:ae2/helpers/helpers.dart';
@@ -18,6 +20,9 @@ class _calendarState extends State<calendar> {
   CalendarFormat _calendarFormat = CalendarFormat.month;
   DateTime _focusedDay = DateTime.now();
   DateTime _selectedDay = DateTime.now();
+
+  static const Color _adminColour = Color(0xFF7188C4);
+  static const Color _personalColour = Color(0xFFA99BC8);
 
   bool _checkedTasks = false;
 
@@ -44,6 +49,86 @@ class _calendarState extends State<calendar> {
       return task.visible == 'True' &&
           isSameDay(day, helpers.parseDate(task.duedate));
     }).toList();
+  }
+
+  // Create shapes for admin and personal tasks.
+  Widget _sourceShape(bool admin, bool personal, double size) {
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          if (admin)
+            Container(
+              width: size,
+              height: size,
+              decoration: const BoxDecoration(
+                color: _adminColour,
+                shape: BoxShape.circle,
+              ),
+            ),
+
+          if (personal)
+            Transform.rotate(
+              angle: pi / 4,
+              child: Container(
+                width: size * (admin ? 0.55 : 0.70),
+                height: size * (admin ? 0.55 : 0.70),
+                color: _personalColour,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  // Display shapes on dates containing tasks.
+  Widget? _eventDay(DateTime day, List<Task> tasks) {
+    final events = _tasksForDay(day, tasks);
+
+    if (events.isEmpty) return null;
+
+    final admin = events.any((task) => !task.isPersonal);
+    final personal = events.any((task) => task.isPersonal);
+
+    final selected = isSameDay(day, _selectedDay);
+    final today = isSameDay(day, DateTime.now());
+
+    return Center(
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: selected || today
+                ? Theme.of(context).colorScheme.primary
+                : Colors.transparent,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            _sourceShape(admin, personal, 32),
+            Text(day.day.toString()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Keep each legend shape next to its label.
+  Widget _legendItem(bool admin, bool personal, String label) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _sourceShape(admin, personal, 16),
+        const SizedBox(width: 6),
+        Text(label),
+      ],
+    );
   }
 
   String _dateLabel(DateTime day) {
@@ -101,6 +186,15 @@ class _calendarState extends State<calendar> {
                 return _tasksForDay(day, taskData.taskList);
               },
 
+              calendarBuilders: CalendarBuilders<Task>(
+                prioritizedBuilder: (context, day, focusedDay) {
+                  return _eventDay(day, taskData.taskList);
+                },
+                markerBuilder: (context, day, events) {
+                  return const SizedBox.shrink();
+                },
+              ),
+
               selectedDayPredicate: (day) {
                 return isSameDay(_selectedDay, day);
               },
@@ -122,6 +216,17 @@ class _calendarState extends State<calendar> {
                 _focusedDay = focusedDay;
               },
             ),
+          ),
+
+          const SizedBox(height: 8),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _legendItem(true, false, 'Admin'),
+              _legendItem(false, true, 'Personal'),
+              _legendItem(true, true, 'Both'),
+            ],
           ),
 
           const SizedBox(height: 16),
