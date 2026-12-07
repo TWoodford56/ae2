@@ -145,7 +145,9 @@ class _calendarState extends State<calendar> {
                   color: Color(Helpers().colourSelect(task)),
                 ),
                 title: Text(task.title),
-                subtitle: Text(task.course),
+                subtitle: Text(
+                  task.isPersonal ? 'Personal task' : 'Admin · ${task.course}',
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {
                   Navigator.push(

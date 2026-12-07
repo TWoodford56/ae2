@@ -83,5 +83,38 @@
   "materials": [
     "assets/pdfs/PO 2025-2026 AE1 FS.pdf"
   ]
+  
+    },
+  {
+    "title": "Study notes",
+    "lecturer": "",
+    "course": "Personal",
+    "duedate": "29/12/26",
+    "setdate": "07/12/26",
+    "submitted": "False",
+    "marked": "False",
+    "marksavailable": 0,
+    "marksacheived": 0,
+    "visible": "True",
+    "description": "Make revision notes for upcoming assignments.",
+    "feedback": "",
+    "materials": [],
+    "isPersonal": true
+  },
+  {
+    "title": "Revision plan",
+    "lecturer": "",
+    "course": "Personal",
+    "duedate": "28/12/26",
+    "setdate": "07/12/26",
+    "submitted": "False",
+    "marked": "False",
+    "marksavailable": 0,
+    "marksacheived": 0,
+    "visible": "True",
+    "description": "Prepare a study plan for the upcoming week.",
+    "feedback": "",
+    "materials": [],
+    "isPersonal": true
   }
 ]

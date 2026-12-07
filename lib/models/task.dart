@@ -12,6 +12,7 @@ class Task {
   final String description;
   final String feedback;
   final List<String> materials;
+  final bool isPersonal;
   Task({
     required this.title,
     required this.lecturer,
@@ -26,6 +27,7 @@ class Task {
     required this.description,
     required this.feedback,
     required this.materials,
+    this.isPersonal = false,
   });
   factory Task.fromJson(Map<String, dynamic> json) {
     return Task(
@@ -42,6 +44,7 @@ class Task {
       description: json['description'] as String,
       feedback: json['feedback'] as String,
       materials: List<String>.from(json['materials'] as List),
+      isPersonal: json['isPersonal'] == true,
     );
   }
 }
