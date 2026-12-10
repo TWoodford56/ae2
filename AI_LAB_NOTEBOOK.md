@@ -1,5 +1,6 @@
 AI_Lab Notebook for Tutorly
 
+# Dheer:
 Task 1.1 - AI generated user stories as required by the assignment brief. This was inputed into ChatGPT 5.0 with the prompt "Read through the uploaded assignment brief and create 9 user stories according to the project scenario"
 
 The output was as follows - 
@@ -23,30 +24,32 @@ Requirement number - Requirement Type - Theme- Requirement
 
 8 - Functional - Admin Dashboard - As an admin, I want to view registered student accounts and their overall task-completion statistics so that I can monitor application usage and student engagement. 
 
-9 - Non-Functional - Application Performance - As a student, I want my study planner dashboard to load quickly on a mid-range Android device under normal network conditions so that I can access my academic schedule without unnecessary delays. - Dheer
+9 - Non-Functional - Application Performance - As a student, I want my study planner dashboard to load quickly on a mid-range Android device under normal network conditions so that I can access my academic schedule without unnecessary delays.
 
-
+# Tom
 Task 1.1 - ChatGPT 5.0 was also used to evaluate our improved version of the user stories and give us feedback in terms of feasbility and how measurable they are with the prompt "The original user stories have been updated to the following, do these requirements meet the project scenario in the brief and can they be reasonably tested"
 
-Output - Yes, your improvised requirements still sufficiently address all the requirements outlined by the project scneario and accurately differentiate between the two types of users. The non-functional requirement is especially helpful when testing as the metrics are objective and tangible. - Tom
+Output - Yes, your improvised requirements still sufficiently address all the requirements outlined by the project scneario and accurately differentiate between the two types of users. The non-functional requirement is especially helpful when testing as the metrics are objective and tangible.
 
-
+# Tom
 Task 2: Chatgpt 5.0 was used to identify a streamlined way to keep a consistent colour scheme throughout the application using the prompt "Does Flutter have pre-existing colour libraries to use for an application?"
 
 Output - Yes! Flutter has several built-in colour options, so you don't need to create your own colour library from scratch.
 
-Beyond the hundreds of pre-defined colour schemes, you can create a custom colour palette so it is reuasble throughout the application. - Tom
+Beyond the hundreds of pre-defined colour schemes, you can create a custom colour palette so it is reuasble throughout the application. 
 
-
-Task 2: ChatGPT 5.0 was used to identify any available support with coding a calendar using the prompt "Are there any resources that can help code a calendar in flutter" - Dheer
+# Dheer:
+Task 2: ChatGPT 5.0 was used to identify any available support with coding a calendar using the prompt "Are there any resources that can help code a calendar in flutter" 
 
 Output - Absolutely. Flutter has some excellent calendar packages, tutorials, and code examples that can save you a lot of development time. I'd recommend looking at TableCalendar. Package: TableCalendar on pub.dev
 
-Task 2: ChatGPT 5.0 was used to familiarise ourselves with Firebase using the prompt "Can you write to firebase in runtime" - Tom
+# Tom
+Task 2: ChatGPT 5.0 was used to familiarise ourselves with Firebase using the prompt "Can you write to firebase in runtime" 
 
 Yes! You can write data to Firebase at runtime directly from a Flutter application. The most common approach is to use Cloud Firestore, which allows your application to create, update and delete records while it's running.
 
-Task 2: AI based code review. As required by the brief, a meaningful selection of our code was selected and asked AI to review it for quality issues. The meaninful sections of code that were selected were the calendar.dart, task_details.dart and tasks_screen.dart files. This is because they most directly contribute to the goals of the project that state it is designed to help manage deadlines and achieve study goals. - Dheer and Tom
+# Dheer and Tom:
+Task 2: AI based code review. As required by the brief, a meaningful selection of our code was selected and asked AI to review it for quality issues. The meaninful sections of code that were selected were the calendar.dart, task_details.dart and tasks_screen.dart files. This is because they most directly contribute to the goals of the project that state it is designed to help manage deadlines and achieve study goals. 
 
 The prompt was inputted into ChatGPT 5.0 as follows "read through the assignment brief attached as a pdf and understand the instructions and requirements of task 2.2. For the first bullet point, the 3 other files attached are the meaningful code we have selected. Review it for quality issues in alignment with the details added in the question (the stuff in brackets) and anything else you deem appropriate for us to review and add to our notebook" 
 

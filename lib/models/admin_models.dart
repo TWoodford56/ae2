@@ -1,7 +1,3 @@
-// Typed models for the admin (teacher) side of the app.
-// 
-// These replace raw `Map`s so the UI never has to know the database's
-// field names or do unchecked casts.
 library;
 
 // Marks used when an assignment does not specify `marksavailable`.
@@ -30,7 +26,6 @@ class SchoolClass {
   final String name;
   final String? ownerUid;
 
-  // Student uid -> email (falls back to the uid when no email is stored).
   final Map<String, String> students;
 
   factory SchoolClass.fromJson(String id, Map<dynamic, dynamic> json) {
