@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ae2/components/bottom_bar.dart';
+import 'package:ae2/Pages/register_page.dart';
 import 'package:ae2/providers/task_provider.dart';
 import 'package:ae2/services/auth_services.dart';
 import 'package:provider/provider.dart';
@@ -89,6 +90,13 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: _login,
                     child: const Text('Log in'),
                   ),
+                ),
+
+                TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const RegisterPage()),
+                  ),
+                  child: const Text("Register here"),
                 ),
               ],
             ),
