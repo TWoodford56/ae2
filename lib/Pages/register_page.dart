@@ -23,7 +23,8 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _register() async {
@@ -79,8 +80,9 @@ class _RegisterPageState extends State<RegisterPage> {
                 TextField(
                   controller: _confirmController,
                   obscureText: true,
-                  decoration:
-                      const InputDecoration(labelText: 'Confirm password'),
+                  decoration: const InputDecoration(
+                    labelText: 'Confirm password',
+                  ),
                 ),
                 const SizedBox(height: 24),
                 SizedBox(

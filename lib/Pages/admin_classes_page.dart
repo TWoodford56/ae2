@@ -4,6 +4,7 @@ import 'package:ae2/Pages/admin_class_detail_page.dart';
 import 'package:ae2/components/async_body.dart';
 import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/components/logout_button.dart';
+import 'package:ae2/components/new_assignment_dialog.dart';
 import 'package:ae2/models/admin_models.dart';
 import 'package:ae2/services/admin_api.dart';
 
@@ -29,9 +30,29 @@ class _AdminClassesPageState extends State<AdminClassesPage> {
     );
   }
 
+  Future<void> _newTask() async {
+    final classes = await _classes;
+    if (!mounted) return;
+    if (classes.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('You need a class before adding a task.')),
+      );
+      return;
+    }
+    final created = await NewAssignmentDialog.show(context, classes);
+    if (!created || !mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Task created')));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _newTask,
+        icon: const Icon(Icons.add),
+        label: const Text('New task'),
+      ),
       appBar: AppBar(
         title: const Text('My classes'),
         actions: [
