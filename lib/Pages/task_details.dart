@@ -41,6 +41,11 @@ class TaskDetails extends StatelessWidget {
             'Task Documents',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
+          if (task.materials.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(24),
+              child: Text('No documents attached'),
+            ),
           Expanded(
             child: ListView.builder(
               itemCount: task.materials.length,

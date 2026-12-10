@@ -29,7 +29,16 @@ class PdfScreen extends StatelessWidget {
         future: _copyToTemp(),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Center(child: Text('Could not open PDF: ${snapshot.error}'));
+            return const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'Sorry, this document could not be opened. '
+                  'It may be missing or not a valid PDF.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
           }
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
