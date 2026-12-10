@@ -14,6 +14,7 @@ class Task {
   final String feedback;
   final List<String> materials;
   final bool isPersonal;
+  final String? classId;
   Task({
     this.id,
     required this.title,
@@ -30,6 +31,7 @@ class Task {
     required this.feedback,
     required this.materials,
     this.isPersonal = false,
+    this.classId,
   });
 
   factory Task.fromJson(Map<String, dynamic> json, {String? id}) {
@@ -60,6 +62,7 @@ class Task {
       feedback: json['feedback'] as String? ?? '',
       materials: List<String>.from(json['materials'] as List? ?? const []),
       isPersonal: json['isPersonal'] == true,
+      classId: json['classId'] as String?,
     );
   }
 
@@ -78,6 +81,7 @@ class Task {
     'feedback': feedback,
     'materials': materials,
     'isPersonal': isPersonal,
+    if (classId != null) 'classId': classId,
   };
 
   Task copyWith({String? id, String? submitted}) => Task(
@@ -96,6 +100,7 @@ class Task {
     feedback: feedback,
     materials: materials,
     isPersonal: isPersonal,
+    classId: classId,
   );
 
   @override

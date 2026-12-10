@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ae2/components/bottom_bar.dart';
+import 'package:ae2/providers/task_provider.dart';
 import 'package:ae2/services/auth_services.dart';
+import 'package:provider/provider.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -32,6 +34,7 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => _isLoading = false);
 
     if (ok) {
+      context.read<TaskProvider>().clear();
       Navigator.of(context).pushReplacementNamed(
         AuthService.role == 'admin' ? AdminRoutes.home : '/home',
       );
