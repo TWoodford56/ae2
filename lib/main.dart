@@ -1,3 +1,7 @@
+import 'package:ae2/Pages/admin_calendar_page.dart';
+import 'package:ae2/Pages/admin_classes_page.dart';
+import 'package:ae2/Pages/admin_home_page.dart';
+import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/Pages/calendar.dart';
 import 'package:ae2/Pages/login_page.dart';
 import 'package:ae2/Pages/tasks_screen.dart';
@@ -31,6 +35,9 @@ class MyApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/home': ((context) => home()),
+        AdminRoutes.home: ((context) => const AdminHomePage()),
+        AdminRoutes.tasks: ((context) => const AdminClassesPage()),
+        AdminRoutes.calendar: ((context) => const AdminCalendarPage()),
         '/tasks': ((context) => tasks()),
         '/calendar': ((context) => calendar()),
       },
