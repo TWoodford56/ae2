@@ -3,6 +3,7 @@ import 'package:ae2/components/logout_button.dart';
 import 'package:ae2/components/task_card.dart';
 import 'package:ae2/helpers/helpers.dart';
 import 'package:ae2/models/task.dart';
+import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:ae2/providers/task_provider.dart';
 import 'package:provider/provider.dart';
@@ -19,9 +20,9 @@ class _homeState extends State<home> {
   static const int _sectionLimit = 2;
 
   //same colours the task cards use for each status
-  static const Color _dueColour = Color(0xFF7188C4);
-  static const Color _overdueColour = Color(0xFFD97979);
-  static const Color _submittedColour = Color(0xFF68A985);
+  static const Color _dueColour = AppColours.due;
+  static const Color _overdueColour = AppColours.overdue;
+  static const Color _submittedColour = AppColours.submitted;
 
   @override
   void initState() {

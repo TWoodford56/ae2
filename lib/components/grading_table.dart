@@ -1,3 +1,4 @@
+import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:ae2/models/admin_models.dart';
 
@@ -24,9 +25,9 @@ class GradingTable extends StatelessWidget {
   final GradeCallback onGrade;
 
   static const _statusColors = {
-    SubmissionStatus.notSubmitted: Colors.grey,
-    SubmissionStatus.toMark: Colors.orange,
-    SubmissionStatus.marked: Colors.green,
+    SubmissionStatus.notSubmitted: AppColours.gradeNotSubmitted,
+    SubmissionStatus.toMark: AppColours.gradeToMark,
+    SubmissionStatus.marked: AppColours.gradeMarked,
   };
 
   static String _cellText(Submission? submission, Assignment assignment) {

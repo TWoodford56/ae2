@@ -1,4 +1,6 @@
 import 'package:ae2/models/task.dart';
+import 'package:ae2/theme/app_colours.dart';
+import 'package:flutter/painting.dart';
 
 class Helpers {
   DateTime parseDate(String date) {
@@ -15,14 +17,14 @@ class Helpers {
     tasks.sort((a, b) => parsed[a]!.compareTo(parsed[b]!));
   }
 
-  int colourSelect(Task task) {
+  Color colourSelect(Task task) {
     switch (taskSort(task)) {
       case "Submitted":
-        return 0xFF68A985;
+        return AppColours.submitted;
       case "Overdue":
-        return 0xFFD97979;
+        return AppColours.overdue;
       default:
-        return 0xFF7188C4;
+        return AppColours.due;
     }
   }
 

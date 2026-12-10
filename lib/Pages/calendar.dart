@@ -4,6 +4,7 @@ import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/Pages/task_details.dart';
 import 'package:ae2/helpers/helpers.dart';
 import 'package:ae2/models/task.dart';
+import 'package:ae2/theme/app_colours.dart';
 import 'package:ae2/providers/task_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -21,8 +22,8 @@ class _calendarState extends State<calendar> {
   DateTime _focusedDay = DateTime.now();
   DateTime _selectedDay = DateTime.now();
 
-  static const Color _adminColour = Color(0xFF7188C4);
-  static const Color _personalColour = Color(0xFFA99BC8);
+  static const Color _adminColour = AppColours.adminEvent;
+  static const Color _personalColour = AppColours.personalEvent;
 
   bool _checkedTasks = false;
 
@@ -104,7 +105,7 @@ class _calendarState extends State<calendar> {
           border: Border.all(
             color: selected || today
                 ? Theme.of(context).colorScheme.primary
-                : Colors.transparent,
+                : AppColours.transparent,
             width: selected ? 2 : 1,
           ),
         ),
@@ -149,7 +150,7 @@ class _calendarState extends State<calendar> {
         padding: const EdgeInsets.all(12),
         children: [
           Card(
-            color: Colors.white,
+            color: AppColours.surface,
             elevation: 0,
             child: TableCalendar<Task>(
               firstDay: DateTime(2000, 1, 1),
@@ -242,12 +243,12 @@ class _calendarState extends State<calendar> {
 
           for (final task in selectedTasks)
             Card(
-              color: Colors.white,
+              color: AppColours.surface,
               elevation: 0,
               child: ListTile(
                 leading: Icon(
                   Icons.assignment,
-                  color: Color(Helpers().colourSelect(task)),
+                  color: Helpers().colourSelect(task),
                 ),
                 title: Text(task.title),
                 subtitle: Text(

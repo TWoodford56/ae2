@@ -7,6 +7,7 @@ import 'package:ae2/Pages/login_page.dart';
 import 'package:ae2/Pages/tasks_screen.dart';
 import 'package:ae2/Pages/home_screen.dart';
 import 'package:ae2/providers/task_provider.dart';
+import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +32,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Tutorly',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.indigo)),
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: AppColours.seed)),
       initialRoute: '/',
       routes: {
         '/home': ((context) => home()),

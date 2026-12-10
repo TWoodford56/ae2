@@ -1,5 +1,6 @@
 import 'package:ae2/models/task.dart';
 import 'package:ae2/Pages/task_details.dart';
+import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:ae2/helpers/helpers.dart';
 
@@ -19,9 +20,9 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final outline = Color(helpers.colourSelect(task));
+    final outline = helpers.colourSelect(task);
     return Card(
-      color: Color(0xFFFFFFFF),
+      color: AppColours.surface,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
