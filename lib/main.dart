@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Task App',
+      title: 'Tutorly',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.indigo)),
       initialRoute: '/',
       routes: {

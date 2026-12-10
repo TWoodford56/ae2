@@ -52,6 +52,8 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              Image.asset('assets/tutorly_logo.png', height: 160),
+              const SizedBox(height: 24),
               TextField(
                 controller: _usernameController,
                 decoration: const InputDecoration(labelText: 'Username'),
