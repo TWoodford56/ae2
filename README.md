@@ -1,17 +1,54 @@
-# ae2
+# Tutorly
 
-A new Flutter project.
+A Flutter app for task and calendar management, with PDF viewing and a Firebase Realtime Database backend.
 
-## Getting Started
+## Requirements
 
-This project is a starting point for a Flutter application.
+| Item | Version |
+|------|---------|
+| Flutter | 3.47.4 (stable) |
+| Dart | 3.13.3 (`sdk: ^3.13.3` in `pubspec.yaml`) |
+| Target platforms | **Android** and **iOS** (mobile) |
 
-A few resources to get you started if this is your first Flutter project:
+Key packages: `provider`, `http`, `table_calendar`, `flutter_pdfview`, `path_provider`, `shared_preferences`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+> `flutter_pdfview` only supports Android and iOS, so the app should be run on those platforms. 
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+An internet connection is required as the app utilises firebase .
+
+## Setup
+
+1. Install Flutter 3.47.4 or newer
+2. Fetch dependencies:
+   ```bash
+   flutter pub get
+   ```
+
+## Running the app
+
+List available devices and emulators:
+
+```bash
+flutter devices
+flutter emulators
+```
+
+### On an emulator / simulator
+
+**Android emulator**
+1. Create an AVD in Android Studio (Device Manager), or run `flutter emulators`.
+2. Launch it:
+   ```bash
+   flutter emulators --launch <emulator_id>
+   ```
+3. Run the app:
+   ```bash
+   flutter run
+   ```
+
+**iOS simulator (macOS only)**
+```bash
+open -a Simulator
+flutter run
+```
+
