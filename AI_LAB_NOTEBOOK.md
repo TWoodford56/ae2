@@ -18,13 +18,11 @@ Requirement number - Requirement Type - Theme- Requirement
 
 5 - Functional - Task Completion and Progress - As a student, I want to mark my study tasks as completed so that I can monitor my academic progress and distinguish completed work from outstanding tasks. 
 
-6 - Functional - Study Goal Setting - As a student, I want to set measurable study goals with target dates so that I can establish clear academic objectives and work towards achieving them. 
+6 - Functional - Study Goal Setting - As a student, I want to set measurable study goals with target dates so that I can establish clear academic objectives and work towards achieving them.  
 
-7 - Functional - Mobile Deadline Notifications - As a student, I want to receive notifications on my mobile device before upcoming task deadlines so that I can complete my assignments on time and avoid missing important submissions. 
+7 - Functional - Admin Dashboard - As an admin, I want to view registered student accounts and their overall task-completion statistics so that I can monitor application usage and student engagement. 
 
-8 - Functional - Admin Dashboard - As an admin, I want to view registered student accounts and their overall task-completion statistics so that I can monitor application usage and student engagement. 
-
-9 - Non-Functional - Application Performance - As a student, I want my study planner dashboard to load quickly on a mid-range Android device under normal network conditions so that I can access my academic schedule without unnecessary delays.
+8 - Non-Functional - Application Performance - As a student, I want my study planner dashboard to load quickly on a mid-range Android device under normal network conditions so that I can access my academic schedule without unnecessary delays.
 
 # Tom
 Task 1.1 - ChatGPT 5.0 was also used to evaluate our improved version of the user stories and give us feedback in terms of feasbility and how measurable they are with the prompt "The original user stories have been updated to the following, do these requirements meet the project scenario in the brief and can they be reasonably tested"
@@ -90,7 +88,7 @@ This is a good design decision because the distinction is not exclusively colour
 
 However, consider whether the calendar indicators and other interactive elements have sufficient accessibility support, including appropriate contrast, semantics and touch-target sizes.
 
-Upon reviewal of the feedback provided, we decided to accept the second piece of feedback around accessability, and recognized while there are no functional barriers in our code to a missing document or incorrect document uploaded, there is some room for improvement with the user's interpretation of what they did wrong. We hence added a message stating "Sorry this document could not be opened, it may be missing or may not be a valid PDF". This leaves little to no room for misinterpretation. 
+Upon reviewal of the feedback provided, we decided to accept the third piece of feedback around accessability, and recognized while there are no functional barriers in our code to a missing document or incorrect document uploaded, there is some room for improvement with the user's interpretation of what they did wrong. We hence added a message stating "Sorry this document could not be opened, it may be missing or may not be a valid PDF". This leaves little to no room for misinterpretation. 
 
 We did however decide to reject the other two pieces of feedback provided. For the constructor naming feedback, the potential compilation error it identified is not something that reflected when we tried running our app. Hence we came to the conclusions since it didn't have access to all the code and just a specific section it was missing some key pieces of information. As for the accessability, we don't agree with the comment made about lack of interactive elements and contrast as we both feel the colour scheme is well designed and consistent accross pages with information clearly visible and organized. The calendar also does have interactive elements in the form of tasks that you can click on to "read more" about and are dinstinctly represented through different shapes. 
 
