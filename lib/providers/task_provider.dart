@@ -56,7 +56,10 @@ class TaskProvider extends ChangeNotifier {
 
       _tasks = [
         for (final e in shared.entries)
-          if (e.value is Map)
+          // Students only see assignments the admin has made visible.
+          if (e.value is Map &&
+              (e.value as Map)['visible'] != false &&
+              (e.value as Map)['visible'] != 'False')
             Task.fromJson({
               ...Map<String, dynamic>.from(e.value as Map),
               if (progress[e.key] is Map)
