@@ -11,12 +11,6 @@ import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-//reference: to run
-//flutter pub add provider
-//flutter pub add http
-//flutter pub add table_calendar
-
-// start here, provider wraps everything so any screen can read the tasks
 void main() {
   runApp(
     ChangeNotifierProvider(

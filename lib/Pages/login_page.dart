@@ -24,7 +24,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _login() async {
-    // declared inside the function so it resets every call, not wired to the ui yet
     bool _isLoading = false;
     final email = _usernameController.text.trim();
     final password = _passwordController.text;

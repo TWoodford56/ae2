@@ -7,15 +7,12 @@ abstract final class AdminRoutes {
   static const calendar = '/admin/calendar';
 }
 
-//create an easily referecned bottom bar widget
 class BottomBar extends StatelessWidget {
-  //store the current index/which page the user is on
   final int currentIndex;
 
   //the routes for each tab, in tab order
   final List<String> _routes;
 
-  //constructor for students
   const BottomBar({super.key, required this.currentIndex})
     : _routes = const ['/home', '/tasks', '/calendar'];
 

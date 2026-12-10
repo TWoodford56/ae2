@@ -51,7 +51,6 @@ class TaskProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Drops all cached tasks so one user's data never shows for the next.
   void clear() {
     _tasks = [];
     _rebuild();
