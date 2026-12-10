@@ -26,12 +26,14 @@ class _homeState extends State<home> {
 
   @override
   void initState() {
+    // get fresh tasks whenever the page opens
     Provider.of<TaskProvider>(context, listen: false).loadTasks(context);
     super.initState();
   }
 
   //returns a copy of the tasks sorted by due date, soonest first
   List<Task> _sorted(List<Task> tasks) {
+    // copy first so sorting doesn't mess with the provider's own list
     final copy = [...tasks];
     Helpers().dateSort(copy);
     return copy;
@@ -130,6 +132,7 @@ class _homeState extends State<home> {
                   : null,
             ),
 
+            // nothing due so show a friendly message instead of blank space
             if (shownUpcoming.isEmpty)
               const _EmptyState(message: 'Nothing due. You are all caught up!'),
 

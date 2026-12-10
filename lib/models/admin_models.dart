@@ -1,13 +1,13 @@
-/// Typed models for the admin (teacher) side of the app.
-///
-/// These replace raw `Map`s so the UI never has to know the database's
-/// field names or do unchecked casts.
+// Typed models for the admin (teacher) side of the app.
+// 
+// These replace raw `Map`s so the UI never has to know the database's
+// field names or do unchecked casts.
 library;
 
-/// Marks used when an assignment does not specify `marksavailable`.
+// Marks used when an assignment does not specify `marksavailable`.
 const int defaultMarksAvailable = 100;
 
-/// Where a student's work for one assignment currently stands.
+// Where a student's work for one assignment currently stands.
 enum SubmissionStatus {
   notSubmitted('Not submitted'),
   toMark('To mark'),
@@ -17,7 +17,7 @@ enum SubmissionStatus {
   final String label;
 }
 
-/// A class owned by the logged-in admin.
+// A class owned by the logged-in admin.
 class SchoolClass {
   const SchoolClass({
     required this.id,
@@ -30,7 +30,7 @@ class SchoolClass {
   final String name;
   final String? ownerUid;
 
-  /// Student uid -> email (falls back to the uid when no email is stored).
+  // Student uid -> email (falls back to the uid when no email is stored).
   final Map<String, String> students;
 
   factory SchoolClass.fromJson(String id, Map<dynamic, dynamic> json) {
@@ -51,7 +51,7 @@ class SchoolClass {
       student is Map ? student['email'] as String? : null;
 }
 
-/// An assignment set for a class.
+// An assignment set for a class.
 class Assignment {
   const Assignment({
     required this.id,
@@ -67,10 +67,10 @@ class Assignment {
   final String title;
   final int marksAvailable;
 
-  /// Null when the stored due date is missing or malformed.
+  // Null when the stored due date is missing or malformed.
   final DateTime? dueDate;
 
-  /// Students only see the assignment when this is true. Admins always do.
+  // Students only see the assignment when this is true. Admins always do.
   final bool visible;
 
   factory Assignment.fromJson(String id, Map<dynamic, dynamic> json) {
@@ -86,7 +86,7 @@ class Assignment {
     );
   }
 
-  /// Parses the database's `d/m/yy` or `d/m/yyyy` format.
+  // Parses the database's `d/m/yy` or `d/m/yyyy` format.
   static DateTime? _parseDueDate(Object? raw) {
     if (raw is! String) return null;
     final parts = raw.split('/').map(int.tryParse).toList();
@@ -96,7 +96,7 @@ class Assignment {
   }
 }
 
-/// One student's submission (and grade, once marked) for one assignment.
+// One student's submission (and grade, once marked) for one assignment.
 class Submission {
   const Submission({
     required this.submitted,
@@ -111,7 +111,7 @@ class Submission {
   final bool marked;
   final int? marksAchieved;
 
-  /// Per-submission override; null means use the assignment's total.
+  // Per-submission override; null means use the assignment's total.
   final int? marksAvailable;
   final String feedback;
   final String comments;
@@ -134,32 +134,32 @@ class Submission {
   }
 }
 
-/// Everything needed to render a class's grading table.
+// Everything needed to render a class's grading table.
 class ClassGradebook {
   const ClassGradebook({required this.assignments, required this.submissions});
 
   final List<Assignment> assignments;
 
-  /// Student uid -> assignment id -> submission.
+  // Student uid -> assignment id -> submission.
   final Map<String, Map<String, Submission>> submissions;
 
   Submission? submissionFor(String studentUid, String assignmentId) =>
       submissions[studentUid]?[assignmentId];
 
-  /// Number of submitted pieces of work still waiting for a grade.
+  // Number of submitted pieces of work still waiting for a grade.
   int get toMarkCount => submissions.values
       .expand((byAssignment) => byAssignment.values)
       .where((s) => s.status == SubmissionStatus.toMark)
       .length;
 }
 
-/// Everything the admin home and calendar screens need across all classes.
+// Everything the admin home and calendar screens need across all classes.
 class AdminOverview {
   const AdminOverview({required this.classes, required this.gradebooks});
 
   final List<SchoolClass> classes;
 
-  /// Class id -> that class's assignments and submissions.
+  // Class id -> that class's assignments and submissions.
   final Map<String, ClassGradebook> gradebooks;
 
   int get studentCount =>
@@ -174,7 +174,7 @@ class AdminOverview {
   int toMarkFor(SchoolClass schoolClass) =>
       gradebooks[schoolClass.id]?.toMarkCount ?? 0;
 
-  /// Every assignment that has a valid due date, paired with its class.
+  // Every assignment that has a valid due date, paired with its class.
   List<({SchoolClass schoolClass, Assignment assignment})> get deadlines => [
     for (final c in classes)
       for (final a in gradebooks[c.id]?.assignments ?? const <Assignment>[])

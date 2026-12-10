@@ -10,6 +10,7 @@ class PdfScreen extends StatelessWidget {
 
   const PdfScreen({super.key, required this.assetPath});
 
+  // the pdf viewer needs a real file path, so copy the asset into temp first
   Future<String> _copyToTemp() async {
     final data = await rootBundle.load(assetPath);
     final dir = await getTemporaryDirectory();
@@ -26,11 +27,23 @@ class PdfScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(assetPath.split('/').last)),
       body: FutureBuilder<String>(
+        // future runs the copy, builder shows error / spinner / pdf depending on how it went
         future: _copyToTemp(),
         builder: (context, snapshot) {
+          // bad or missing pdf ends up here instead of crashing
           if (snapshot.hasError) {
-            return Center(child: Text('Could not open PDF: ${snapshot.error}'));
+            return const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'Sorry, this document could not be opened. '
+                  'It may be missing or not a valid PDF.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
           }
+          // still copying so show the spinner
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }

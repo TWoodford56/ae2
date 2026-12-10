@@ -8,7 +8,7 @@ import 'package:ae2/components/logout_button.dart';
 import 'package:ae2/models/admin_models.dart';
 import 'package:ae2/services/admin_api.dart';
 
-/// Admin "Home" tab: totals across all classes and what needs marking.
+// Admin "Home" tab: totals across all classes and what needs marking.
 class AdminHomePage extends StatefulWidget {
   const AdminHomePage({super.key});
 
@@ -17,6 +17,7 @@ class AdminHomePage extends StatefulWidget {
 }
 
 class _AdminHomePageState extends State<AdminHomePage> {
+  // one fetch for the whole page, refresh button just swaps it for a new one
   late Future<AdminOverview> _overview = AdminApi.overview();
 
   void _reload() => setState(() => _overview = AdminApi.overview());
@@ -44,6 +45,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
       body: AsyncBody<AdminOverview>(
         future: _overview,
         builder: (context, overview) {
+          // only show classes that actually have stuff waiting to be marked
           final needsMarking = [
             for (final c in overview.classes)
               if (overview.toMarkFor(c) > 0) c,

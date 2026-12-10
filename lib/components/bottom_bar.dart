@@ -42,7 +42,9 @@ class BottomBar extends StatelessWidget {
       ],
 
       onTap: (index) {
+        // tapping the tab you're already on does nothing
         if (index == currentIndex) return;
+        // replacement instead of push so the back button doesn't pile up tabs
         Navigator.pushReplacementNamed(context, _routes[index]);
       },
     );

@@ -14,10 +14,12 @@ class tasks extends StatefulWidget {
 }
 
 class _tasksState extends State<tasks> {
+  // titles of the sections that are folded up right now
   final Set<String> _collapsed = {};
 
   @override
   void initState() {
+    // load tasks as soon as the screen opens
     Provider.of<TaskProvider>(context, listen: false).loadTasks(context);
     super.initState();
   }
@@ -27,6 +29,7 @@ class _tasksState extends State<tasks> {
 
     return InkWell(
       onTap: () => setState(() {
+        // tap toggles folded or not
         isCollapsed ? _collapsed.remove(title) : _collapsed.add(title);
       }),
       child: Padding(
@@ -59,6 +62,7 @@ class _tasksState extends State<tasks> {
         children: [
           _sectionHeader(context, 'Due', taskData.dueList.length),
 
+          // skip building the cards when the section is collapsed
           if (!_collapsed.contains('Due'))
             for (final task in taskData.dueList)
               TaskCard(task: task, helpers: Helpers()),
@@ -77,6 +81,7 @@ class _tasksState extends State<tasks> {
         ],
       ),
 
+      // this is how you get to the personal task form
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.push(
           context,

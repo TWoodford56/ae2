@@ -5,6 +5,7 @@ class AppColours {
 
   // Brand
   static const Color seed = Color(0xFF39478F);
+  // seed is what the theme's colour scheme gets built from
   static const Color primary = seed;
 
   // Task status

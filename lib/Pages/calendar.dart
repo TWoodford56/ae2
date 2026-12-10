@@ -31,6 +31,7 @@ class _calendarState extends State<calendar> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
+    // only do this once, and only load if the list is empty
     if (!_checkedTasks) {
       _checkedTasks = true;
 
@@ -46,6 +47,7 @@ class _calendarState extends State<calendar> {
   List<Task> _tasksForDay(DateTime day, List<Task> tasks) {
     final helpers = Helpers();
 
+    // skip anything hidden
     return tasks.where((task) {
       return task.visible == 'True' &&
           isSameDay(day, helpers.parseDate(task.duedate));
@@ -187,9 +189,11 @@ class _calendarState extends State<calendar> {
               },
 
               calendarBuilders: CalendarBuilders<Task>(
+                // draw our own day cell so the shapes show instead of the default dots
                 prioritizedBuilder: (context, day, focusedDay) {
                   return _eventDay(day, taskData.taskList);
                 },
+                // empty on purpose, stops the default marker dots going over our shapes
                 markerBuilder: (context, day, events) {
                   return const SizedBox.shrink();
                 },
@@ -213,6 +217,7 @@ class _calendarState extends State<calendar> {
               },
 
               onPageChanged: (focusedDay) {
+                // no setState needed here, just remember which month we're on
                 _focusedDay = focusedDay;
               },
             ),

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ae2/models/admin_models.dart';
 import 'package:ae2/services/admin_api.dart';
 
-/// Dialog for entering marks and feedback for one student's submission.
+// Dialog for entering marks and feedback for one student's submission.
 class GradeDialog extends StatefulWidget {
   const GradeDialog({
     super.key,
@@ -20,7 +20,7 @@ class GradeDialog extends StatefulWidget {
   final Assignment assignment;
   final Submission submission;
 
-  /// Shows the dialog; resolves to true if a grade was saved.
+  // Shows the dialog; resolves to true if a grade was saved.
   static Future<bool> show(
     BuildContext context, {
     required String classId,
@@ -75,6 +75,7 @@ class _GradeDialogState extends State<GradeDialog> {
   }
 
   Future<void> _save() async {
+    // validate before hitting the db, tryParse gives null if it's not a number
     final marks = int.tryParse(_marks.text.trim());
     if (marks == null || marks < 0 || marks > _maxMarks) {
       setState(() => _error = 'Enter a mark between 0 and $_maxMarks');
@@ -96,6 +97,7 @@ class _GradeDialogState extends State<GradeDialog> {
         comments: _comments.text.trim(),
       );
 
+      // dialog could've been closed while we were waiting on the request
       if (mounted) Navigator.pop(context, true);
     } on Exception {
       if (!mounted) return;
@@ -161,6 +163,7 @@ class _GradeDialogState extends State<GradeDialog> {
         ),
 
         ElevatedButton(
+          // disabled while saving so you can't double submit
           onPressed: _saving ? null : _save,
           child: const Text('Save'),
         ),

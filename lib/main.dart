@@ -16,6 +16,7 @@ import 'package:provider/provider.dart';
 //flutter pub add http
 //flutter pub add table_calendar
 
+// start here, provider wraps everything so any screen can read the tasks
 void main() {
   runApp(
     ChangeNotifierProvider(
@@ -32,6 +33,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Tutorly',
+      // colours all come from app_colours so the theme stays in one place
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: AppColours.seed,
@@ -77,6 +79,7 @@ class MyApp extends StatelessWidget {
           border: OutlineInputBorder(),
         ),
       ),
+      // named routes are for after login, they get pushed from the login page
       initialRoute: '/',
       routes: {
         '/home': ((context) => home()),
@@ -86,6 +89,7 @@ class MyApp extends StatelessWidget {
         '/tasks': ((context) => tasks()),
         '/calendar': ((context) => calendar()),
       },
+      // '/' isn't in the routes map so this is what loads first
       home: LoginPage(),
     );
   }

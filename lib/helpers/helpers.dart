@@ -8,11 +8,13 @@ class Helpers {
     final day = int.parse(parts[0]);
     final month = int.parse(parts[1]);
     var year = int.parse(parts[2]);
+    // dates can be stored with a 2 digit year, e.g. 05/03/25
     if (year < 100) year += 2000;
     return DateTime(year, month, day);
   }
 
   void dateSort(List<Task> tasks) {
+    // parse each date once up front instead of on every comparison
     final parsed = {for (final t in tasks) t: parseDate(t.duedate)};
     tasks.sort((a, b) => parsed[a]!.compareTo(parsed[b]!));
   }
@@ -29,6 +31,7 @@ class Helpers {
   }
 
   String taskSort(Task task) {
+    // submitted wins over overdue, handed in late still counts as submitted
     if (task.submitted == "True") {
       return "Submitted";
     } else if (parseDate(task.duedate).isBefore(DateTime.now())) {

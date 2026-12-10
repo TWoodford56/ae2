@@ -21,9 +21,11 @@ class TaskProvider extends ChangeNotifier {
       Uri.https(dbHost, '$path.json', {'auth': AuthService.idToken});
   String get _userPath => 'users/${AuthService.uid}';
 
+  // Personal tasks live under the user; class assignments use the same
+  // `submissions/classId/uid/assignmentId` node the admin grades from.
   String _pathFor(Task task) => task.isPersonal
       ? '$_userPath/personalTasks/${task.id}'
-      : '$_userPath/assignmentProgress/${task.id}';
+      : 'submissions/${task.classId}/${AuthService.uid}/${task.id}';
 
   Future<Map<String, dynamic>> _getMap(String path) async {
     final response = await http.get(_uri(path));
@@ -34,6 +36,7 @@ class TaskProvider extends ChangeNotifier {
     return body is Map ? Map<String, dynamic>.from(body) : {};
   }
 
+  // recalculates the due/overdue/submitted lists whenever _tasks changes
   void _rebuild() {
     final helpers = Helpers();
     final tasks = _tasks;
@@ -48,22 +51,47 @@ class TaskProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Drops all cached tasks so one user's data never shows for the next.
+  void clear() {
+    _tasks = [];
+    _rebuild();
+  }
+
   Future<void> loadTasks(BuildContext context) async {
     try {
       final shared = await _getMap('assignments');
       final progress = await _getMap('$_userPath/assignmentProgress');
       final personal = await _getMap('$_userPath/personalTasks');
+      final myClasses = (await _getMap('$_userPath/classes')).keys.toSet();
+      // Marks, feedback and submitted flags saved by the admin, per class.
+      final submissions = <String, Map<String, dynamic>>{};
+      for (final classId in myClasses) {
+        try {
+          submissions[classId] = await _getMap(
+            'submissions/$classId/${AuthService.uid}',
+          );
+        } catch (e) {
+          // No access to this class's submissions yet; show the task unmarked.
+        }
+      }
 
+      // merge order matters: assignment first, then progress, then admin's
+      // submission data on top so the grade/feedback wins
       _tasks = [
         for (final e in shared.entries)
-          // Students only see assignments the admin has made visible.
+          // Students only see visible assignments for classes they are in.
           if (e.value is Map &&
               (e.value as Map)['visible'] != false &&
-              (e.value as Map)['visible'] != 'False')
+              (e.value as Map)['visible'] != 'False' &&
+              myClasses.contains((e.value as Map)['classId']))
             Task.fromJson({
               ...Map<String, dynamic>.from(e.value as Map),
               if (progress[e.key] is Map)
                 ...Map<String, dynamic>.from(progress[e.key] as Map),
+              if (submissions[(e.value as Map)['classId']]?[e.key] is Map)
+                ...Map<String, dynamic>.from(
+                  submissions[(e.value as Map)['classId']]![e.key] as Map,
+                ),
             }, id: e.key),
         for (final e in personal.entries)
           if (e.value is Map)
@@ -75,6 +103,8 @@ class TaskProvider extends ChangeNotifier {
       _rebuild();
     } catch (e) {
       debugPrint('Error: $e');
+      _tasks = [];
+      _rebuild();
     }
   }
 
@@ -88,6 +118,7 @@ class TaskProvider extends ChangeNotifier {
       if (response.statusCode != 200) {
         throw Exception('POST failed: ${response.statusCode}');
       }
+      // firebase sends back the generated key as 'name'
       final key = json.decode(response.body)['name'] as String;
       _tasks = [..._tasks, task.copyWith(id: key)];
       _rebuild();
@@ -113,6 +144,7 @@ class TaskProvider extends ChangeNotifier {
   Future<void> toggleSubmitted(Task task) async {
     final i = _tasks.indexOf(task);
     if (i < 0 || task.id == null) return;
+    // flip whatever it is now, local list only updates once the db says ok
     final isSubmitted = task.submitted != 'True';
     final updated = task.copyWith(submitted: isSubmitted ? 'True' : 'False');
     try {
