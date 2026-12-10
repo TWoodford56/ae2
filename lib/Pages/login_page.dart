@@ -52,7 +52,10 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset('assets/tutorly_logo.png', height: 160),
+              Transform.translate(
+                offset: const Offset(0, -15),
+                child: Image.asset('assets/tutorly_logo.png', height: 160),
+              ),
               const SizedBox(height: 24),
               TextField(
                 controller: _usernameController,
