@@ -90,3 +90,40 @@ However, consider whether the calendar indicators and other interactive elements
 Upon reviewal of the feedback provided, we decided to accept the second piece of feedback around accessability, and recognized while there are no functional barriers in our code to a missing document or incorrect document uploaded, there is some room for improvement with the user's interpretation of what they did wrong. We hence added a message stating "Sorry this document could not be opened, it may be missing or may not be a valid PDF". This leaves little to no room for misinterpretation. 
 
 We did however decide to reject the other two pieces of feedback provided. For the constructor naming feedback, the potential compilation error it identified is not something that reflected when we tried running our app. Hence we came to the conclusions since it didn't have access to all the code and just a specific section it was missing some key pieces of information. As for the accessability, we don't agree with the comment made about lack of interactive elements and contrast as we both feel the colour scheme is well designed and consistent accross pages with information clearly visible and organized. The calendar also does have interactive elements in the form of tasks that you can click on to "read more" about and are dinstinctly represented through different shapes. 
+
+
+Task 2 - Unit Tests: As required by the brief, we asked ChatGPT 5.0 to write 8 unit tests for our application. We asked for 8 since the brief said at least 6, and since we had to evaluate the tests we expected the need to eliminate some of the ones initially suggested.
+
+The prompt inputted was, "As asked for by the brief uploaded, generate 8 tests for our Tutorly application following the Arrange-Act-Assert pattern and are descriptively named"
+
+Output - 
+UT-01	Login button is displayed
+UT-02	Tasks button navigates to the Tasks page
+UT-03	Future task is classified as Due
+UT-04	Past task is classified as Overdue
+UT-05	Submitted task takes priority over overdue status
+UT-06	Tasks are sorted chronologically by deadline
+UT-07	Firebase JSON is correctly converted into a Task
+UT-08	Gradebook correctly counts submissions awaiting marking
+
+As expected, we chose to eliminate two of the tests generated, specifically the first and second one, as we interpreted both as widget tests as opposed to unit tests as stated by the brief. We also didn't think they addressed any of the core functionality of the app that may be relevant to users and simply tested the existence of a button as opposed to it's functionality and the other a meaningless navigation.
+
+Additionally, we identified there were a lot more tests within helpers_test that were assessing the same task categorisation method. Hence we asked for a different test to be generated, which now assessess whether personal task data is converted into JSON before being stored in the Firebase.
+
+Given the target outcomes for the app are to help students achieve goals and track deadlines I thought this set of tests assessed features and functionality of the app that were closely aligned with that and diverse as opposed to concentrated on one aspect of the code.
+
+
+
+Here is a list of the final tests after evaluation and a screenshot of all tests passing when ran-
+
+UT-03	Past task is classified as Overdue
+UT-04	Submitted task takes priority over overdue status
+UT-05	Tasks are sorted chronologically by deadline
+UT-06	Firebase JSON is correctly converted into a Task
+UT-07	Gradebook correctly counts submissions awaiting marking
+UT-08 Personal task is correctly converted into JSON for storage
+
+
+### Evidence of Successful Unit Tests
+
+![Unit test results](screenshots/unit_tests.png)
