@@ -141,4 +141,52 @@ class AdminApi {
       );
     }
   }
+
+  /// Creates an assignment for [schoolClass]. Admins set [visible] up front.
+  static Future<void> createAssignment({
+    required SchoolClass schoolClass,
+    required String title,
+    required String description,
+    required String dueDate,
+    required int marksAvailable,
+    required bool visible,
+  }) async {
+    final d = DateTime.now();
+    final setDate =
+        '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${(d.year % 100).toString().padLeft(2, '0')}';
+    final response = await http.post(
+      _uri('assignments'),
+      headers: _jsonHeaders,
+      body: json.encode({
+        'classId': schoolClass.id,
+        'title': title,
+        'course': schoolClass.name,
+        'description': description,
+        'duedate': dueDate,
+        'setdate': setDate,
+        'marksavailable': marksAvailable,
+        'visible': visible,
+      }),
+    );
+    if (response.statusCode != 200) {
+      throw AdminApiException(
+        'POST assignments failed: ${response.statusCode} ${response.body}',
+      );
+    }
+  }
+
+  /// Shows or hides an assignment from students.
+  static Future<void> setVisible(String assignmentId, bool visible) async {
+    final path = 'assignments/$assignmentId';
+    final response = await http.patch(
+      _uri(path),
+      headers: _jsonHeaders,
+      body: json.encode({'visible': visible}),
+    );
+    if (response.statusCode != 200) {
+      throw AdminApiException(
+        'PATCH $path failed: ${response.statusCode} ${response.body}',
+      );
+    }
+  }
 }

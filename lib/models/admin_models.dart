@@ -59,6 +59,7 @@ class Assignment {
     required this.title,
     required this.marksAvailable,
     this.dueDate,
+    this.visible = true,
   });
 
   final String id;
@@ -69,6 +70,9 @@ class Assignment {
   /// Null when the stored due date is missing or malformed.
   final DateTime? dueDate;
 
+  /// Students only see the assignment when this is true. Admins always do.
+  final bool visible;
+
   factory Assignment.fromJson(String id, Map<dynamic, dynamic> json) {
     return Assignment(
       id: id,
@@ -77,6 +81,8 @@ class Assignment {
       marksAvailable:
           (json['marksavailable'] as num?)?.toInt() ?? defaultMarksAvailable,
       dueDate: _parseDueDate(json['duedate']),
+      // Older records have no flag; treat them as visible.
+      visible: json['visible'] != false && json['visible'] != 'False',
     );
   }
 
