@@ -35,6 +35,7 @@ class Task {
   });
 
   factory Task.fromJson(Map<String, dynamic> json, {String? id}) {
+    // the db sometimes has real bools and sometimes 'True'/'False' strings
     String flag(dynamic v, String fallback) {
       if (v is bool) return v ? 'True' : 'False';
       if (v is String) return v;
@@ -50,6 +51,7 @@ class Task {
       setdate: json['setdate'] as String? ?? '',
       submitted: flag(json['submitted'], 'False'),
       marked: flag(json['marked'], 'False'),
+      // field names differ between old and new records so check both spellings
       marksavailable:
           ((json['marksavailable'] ?? json['marksAvailable']) as num?)
               ?.toInt() ??
@@ -103,6 +105,7 @@ class Task {
     classId: classId,
   );
 
+  // tasks without an id (not saved yet) are only equal to themselves
   @override
   bool operator ==(Object other) =>
       identical(this, other) || (other is Task && id != null && other.id == id);

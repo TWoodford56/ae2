@@ -4,7 +4,7 @@ import 'package:ae2/providers/task_provider.dart';
 import 'package:ae2/services/auth_services.dart';
 import 'package:provider/provider.dart';
 
-/// App bar button that signs out and returns to the login screen.
+// App bar button that signs out and returns to the login screen.
 class LogoutButton extends StatelessWidget {
   const LogoutButton({super.key});
 

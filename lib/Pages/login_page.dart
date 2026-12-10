@@ -24,18 +24,23 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _login() async {
+    // declared inside the function so it resets every call, not wired to the ui yet
     bool _isLoading = false;
     final email = _usernameController.text.trim();
     final password = _passwordController.text;
+    // do nothing if either box is empty
     if (email.isEmpty || password.isEmpty) return;
 
     setState(() => _isLoading = true);
     final ok = await AuthService.login(email, password);
+    // screen could be closed during the await so check mounted
     if (!mounted) return;
     setState(() => _isLoading = false);
 
     if (ok) {
+      // clear any tasks left over from the last user
       context.read<TaskProvider>().clear();
+      // admins and students get sent to different home pages
       Navigator.of(context).pushReplacementNamed(
         AuthService.role == 'admin' ? AdminRoutes.home : '/home',
       );
@@ -57,6 +62,7 @@ class _LoginPageState extends State<LoginPage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                // nudge the logo up a bit, it had too much space above
                 Transform.translate(
                   offset: const Offset(0, -15),
                   child: Image.asset('assets/tutorly_logo.png', height: 160),

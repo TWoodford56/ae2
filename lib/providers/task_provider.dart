@@ -21,8 +21,8 @@ class TaskProvider extends ChangeNotifier {
       Uri.https(dbHost, '$path.json', {'auth': AuthService.idToken});
   String get _userPath => 'users/${AuthService.uid}';
 
-  /// Personal tasks live under the user; class assignments use the same
-  /// `submissions/classId/uid/assignmentId` node the admin grades from.
+  // Personal tasks live under the user; class assignments use the same
+  // `submissions/classId/uid/assignmentId` node the admin grades from.
   String _pathFor(Task task) => task.isPersonal
       ? '$_userPath/personalTasks/${task.id}'
       : 'submissions/${task.classId}/${AuthService.uid}/${task.id}';
@@ -36,6 +36,7 @@ class TaskProvider extends ChangeNotifier {
     return body is Map ? Map<String, dynamic>.from(body) : {};
   }
 
+  // recalculates the due/overdue/submitted lists whenever _tasks changes
   void _rebuild() {
     final helpers = Helpers();
     final tasks = _tasks;
@@ -50,7 +51,7 @@ class TaskProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Drops all cached tasks so one user's data never shows for the next.
+  // Drops all cached tasks so one user's data never shows for the next.
   void clear() {
     _tasks = [];
     _rebuild();
@@ -74,6 +75,8 @@ class TaskProvider extends ChangeNotifier {
         }
       }
 
+      // merge order matters: assignment first, then progress, then admin's
+      // submission data on top so the grade/feedback wins
       _tasks = [
         for (final e in shared.entries)
           // Students only see visible assignments for classes they are in.
@@ -115,6 +118,7 @@ class TaskProvider extends ChangeNotifier {
       if (response.statusCode != 200) {
         throw Exception('POST failed: ${response.statusCode}');
       }
+      // firebase sends back the generated key as 'name'
       final key = json.decode(response.body)['name'] as String;
       _tasks = [..._tasks, task.copyWith(id: key)];
       _rebuild();
@@ -140,6 +144,7 @@ class TaskProvider extends ChangeNotifier {
   Future<void> toggleSubmitted(Task task) async {
     final i = _tasks.indexOf(task);
     if (i < 0 || task.id == null) return;
+    // flip whatever it is now, local list only updates once the db says ok
     final isSubmitted = task.submitted != 'True';
     final updated = task.copyWith(submitted: isSubmitted ? 'True' : 'False');
     try {

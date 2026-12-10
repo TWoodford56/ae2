@@ -2,7 +2,7 @@ import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:ae2/models/admin_models.dart';
 
-/// Called when the admin taps a submitted cell to grade it.
+// Called when the admin taps a submitted cell to grade it.
 typedef GradeCallback = void Function(
   String studentUid,
   String studentEmail,
@@ -10,7 +10,7 @@ typedef GradeCallback = void Function(
   Submission submission,
 );
 
-/// Students (rows) x assignments (columns), each cell showing grading status.
+// Students (rows) x assignments (columns), each cell showing grading status.
 class GradingTable extends StatelessWidget {
   const GradingTable({
     super.key,
@@ -19,7 +19,7 @@ class GradingTable extends StatelessWidget {
     required this.onGrade,
   });
 
-  /// Student uid -> email.
+  // Student uid -> email.
   final Map<String, String> students;
   final ClassGradebook gradebook;
   final GradeCallback onGrade;
@@ -33,6 +33,7 @@ class GradingTable extends StatelessWidget {
   static String _cellText(Submission? submission, Assignment assignment) {
     final status = submission?.status ?? SubmissionStatus.notSubmitted;
     if (status != SubmissionStatus.marked) return status.label;
+    // marked means submission isn't null, so the ! is safe here
     final total = submission!.marksAvailable ?? assignment.marksAvailable;
     return '${submission.marksAchieved}/$total';
   }

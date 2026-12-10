@@ -8,7 +8,7 @@ import 'package:ae2/components/new_assignment_dialog.dart';
 import 'package:ae2/models/admin_models.dart';
 import 'package:ae2/services/admin_api.dart';
 
-/// Admin "Tasks" tab: lists the classes the admin owns, for grading.
+// Admin "Tasks" tab: lists the classes the admin owns, for grading.
 class AdminClassesPage extends StatefulWidget {
   const AdminClassesPage({super.key});
 
@@ -31,6 +31,7 @@ class _AdminClassesPageState extends State<AdminClassesPage> {
   }
 
   Future<void> _newTask() async {
+    // wait for the classes to load first so the dropdown has something in it
     final classes = await _classes;
     if (!mounted) return;
     if (classes.isEmpty) {
@@ -84,7 +85,7 @@ class _AdminClassesPageState extends State<AdminClassesPage> {
   }
 }
 
-/// A tappable card summarising one class.
+// A tappable card summarising one class.
 class ClassCard extends StatelessWidget {
   const ClassCard({
     super.key,
@@ -96,7 +97,7 @@ class ClassCard extends StatelessWidget {
   final SchoolClass schoolClass;
   final VoidCallback onTap;
 
-  /// When given, shows how many submissions are waiting to be marked.
+  // When given, shows how many submissions are waiting to be marked.
   final int? toMark;
 
   @override

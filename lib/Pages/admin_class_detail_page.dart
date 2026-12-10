@@ -6,7 +6,7 @@ import 'package:ae2/components/grading_table.dart';
 import 'package:ae2/models/admin_models.dart';
 import 'package:ae2/services/admin_api.dart';
 
-/// Grading grid for one class.
+// Grading grid for one class.
 class AdminClassDetailPage extends StatefulWidget {
   const AdminClassDetailPage({super.key, required this.schoolClass});
 
@@ -23,7 +23,8 @@ class _AdminClassDetailPageState extends State<AdminClassDetailPage> {
 
   void _reload() => setState(() => _gradebook = _load());
 
-  /// Visibility changes made this session, so switches respond instantly.
+  // keeps track of switch changes locally so the toggle moves straight away
+  // instead of waiting for the database to answer
   final Map<String, bool> _visible = {};
 
   Future<void> _toggleVisible(Assignment a, bool value) async {
@@ -33,6 +34,7 @@ class _AdminClassDetailPageState extends State<AdminClassDetailPage> {
       await AdminApi.setVisible(a.id, value);
     } on Exception catch (e) {
       if (!mounted) return;
+      // save failed so put the switch back how it was
       setState(() => _visible[a.id] = previous);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Could not change visibility: $e')),
@@ -80,7 +82,8 @@ class _AdminClassDetailPageState extends State<AdminClassDetailPage> {
               child: Text('No assignments for this class yet.'),
             );
           }
-          // One scrollable page so many assignments never squeeze the table.
+          // whole page scrolls now, before the table kept getting squashed
+          // when there were lots of assignments
           return ListView(
             children: [
               Padding(

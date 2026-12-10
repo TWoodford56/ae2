@@ -17,6 +17,7 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // border colour and status text both come from the same due/overdue/submitted check
     final outline = helpers.colourSelect(task);
     final status = helpers.taskSort(task);
 
@@ -44,6 +45,7 @@ class TaskCard extends StatelessWidget {
 
             Text(task.isPersonal ? 'Personal task · $status' : status),
 
+            // personal tasks don't get graded so no grade line for them
             if (!task.isPersonal)
               Text(
                 task.marked == 'True'
@@ -81,6 +83,7 @@ class TaskCard extends StatelessWidget {
                   ),
                 ),
 
+                // already on the details page so no point linking to itself
                 if (!isDetails)
                   TextButton(
                     onPressed: () {

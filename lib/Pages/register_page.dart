@@ -31,6 +31,7 @@ class _RegisterPageState extends State<RegisterPage> {
     final email = _emailController.text.trim();
     final password = _passwordController.text;
 
+    // quick checks before bothering the server
     if (email.isEmpty || password.isEmpty) {
       _snack('Enter an email and password.');
       return;
@@ -41,6 +42,7 @@ class _RegisterPageState extends State<RegisterPage> {
     }
 
     setState(() => _isLoading = true);
+    // register returns null on success, otherwise an error message
     final error = await AuthService.register(email, password);
     if (!mounted) return;
     setState(() => _isLoading = false);
@@ -49,6 +51,7 @@ class _RegisterPageState extends State<RegisterPage> {
       _snack(error);
       return;
     }
+    // send them back to the login page after signing up
     _snack('Account created. Please log in.');
     Navigator.of(context).pop();
   }
@@ -88,6 +91,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
+                    // disable the button while loading so it can't be double tapped
                     onPressed: _isLoading ? null : _register,
                     child: _isLoading
                         ? const SizedBox(

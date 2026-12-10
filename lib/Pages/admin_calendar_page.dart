@@ -11,7 +11,7 @@ import 'package:ae2/theme/app_colours.dart';
 
 typedef _Deadline = ({SchoolClass schoolClass, Assignment assignment});
 
-/// Admin "Calendar" tab: assignment deadlines across all the admin's classes.
+// Admin "Calendar" tab: assignment deadlines across all the admin's classes.
 class AdminCalendarPage extends StatefulWidget {
   const AdminCalendarPage({super.key});
 
@@ -27,6 +27,7 @@ class _AdminCalendarPageState extends State<AdminCalendarPage> {
 
   void _reload() => setState(() => _overview = AdminApi.overview());
 
+  // isSameDay so the time part of the date doesn't mess up the match
   List<_Deadline> _deadlinesOn(DateTime day, AdminOverview overview) => [
     for (final d in overview.deadlines)
       if (isSameDay(d.assignment.dueDate, day)) d,
@@ -91,6 +92,7 @@ class _AdminCalendarPageState extends State<AdminCalendarPage> {
                   eventLoader: (day) => _deadlinesOn(day, overview),
 
                   calendarBuilders: CalendarBuilders<_Deadline>(
+                    // custom look for days with a deadline, filled circle instead of a dot
                     prioritizedBuilder: (context, day, focusedDay) {
                       if (_deadlinesOn(day, overview).isEmpty) {
                         return null;
@@ -127,6 +129,7 @@ class _AdminCalendarPageState extends State<AdminCalendarPage> {
                       );
                     },
 
+                    // hide the default marker dots since we colour the day itself
                     markerBuilder: (context, day, events) {
                       return const SizedBox.shrink();
                     },
@@ -141,6 +144,7 @@ class _AdminCalendarPageState extends State<AdminCalendarPage> {
 
                   onFormatChanged: (format) => setState(() => _format = format),
 
+                  // no setState here, the calendar redraws itself when swiping
                   onPageChanged: (focusedDay) => _focusedDay = focusedDay,
                 ),
               ),

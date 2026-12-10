@@ -26,6 +26,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     super.dispose();
   }
 
+  // dd/mm/yy, same format the other tasks use for dates
   String _format(DateTime d) =>
       '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${(d.year % 100).toString().padLeft(2, '0')}';
 
@@ -41,11 +42,14 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   }
 
   Future<void> _save() async {
+    // flag so the date error only shows once they've tried to save
     setState(() => _submitAttempted = true);
     if (!_formKey.currentState!.validate() || _dueDate == null) return;
     final task = Task(
+      // personal tasks never come from the server so most fields are just blank defaults
       title: _title.text.trim(),
       lecturer: '',
+      // no course typed means it just goes under Personal
       course: _course.text.trim().isEmpty ? 'Personal' : _course.text.trim(),
       duedate: _format(_dueDate!),
       setdate: _format(DateTime.now()),
@@ -60,6 +64,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       isPersonal: true,
     );
     await context.read<TaskProvider>().addTask(task);
+    // widget might be gone after the await so check mounted
     if (mounted) Navigator.pop(context);
   }
 
@@ -108,6 +113,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                     : 'Due: ${_format(_dueDate!)}',
               ),
             ),
+            // date isn't a form field so the validator can't catch it, show the error by hand
             if (_submitAttempted && _dueDate == null)
               Padding(
                 padding: const EdgeInsets.only(top: 6, left: 12),

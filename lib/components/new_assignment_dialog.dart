@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:ae2/models/admin_models.dart';
 import 'package:ae2/services/admin_api.dart';
 
-/// Dialog for creating an assignment. The admin picks which class it is for.
+// Dialog for creating an assignment. The admin picks which class it is for.
 class NewAssignmentDialog extends StatefulWidget {
   const NewAssignmentDialog({super.key, required this.classes});
 
   final List<SchoolClass> classes;
 
-  /// Shows the dialog; resolves to true if an assignment was created.
+  // Shows the dialog; resolves to true if an assignment was created.
   static Future<bool> show(
     BuildContext context,
     List<SchoolClass> classes,
@@ -29,6 +29,7 @@ class _NewAssignmentDialogState extends State<NewAssignmentDialog> {
   final _title = TextEditingController();
   final _description = TextEditingController();
   final _marks = TextEditingController(text: '$defaultMarksAvailable');
+  // just default to the first class, admin can change it in the dropdown
   late SchoolClass _class = widget.classes.first;
   DateTime? _due;
   bool _visible = true;
@@ -59,6 +60,7 @@ class _NewAssignmentDialogState extends State<NewAssignmentDialog> {
 
   Future<void> _save() async {
     final marks = int.tryParse(_marks.text.trim());
+    // don't bother hitting the database if something's missing
     if (_title.text.trim().isEmpty || _due == null || marks == null) {
       setState(() => _error = 'Enter a title, due date and marks.');
       return;
