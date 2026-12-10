@@ -40,6 +40,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
           const LogoutButton(),
         ],
       ),
+
       body: AsyncBody<AdminOverview>(
         future: _overview,
         builder: (context, overview) {
@@ -47,6 +48,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
             for (final c in overview.classes)
               if (overview.toMarkFor(c) > 0) c,
           ];
+
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -54,17 +56,28 @@ class _AdminHomePageState extends State<AdminHomePage> {
                 children: [
                   _StatTile('Classes', overview.classes.length),
                   _StatTile('Students', overview.studentCount),
+                ],
+              ),
+
+              Row(
+                children: [
                   _StatTile('Assignments', overview.assignmentCount),
                   _StatTile('To mark', overview.toMarkCount),
                 ],
               ),
+
               const SizedBox(height: 16),
+
               Text(
                 'Needs marking',
-                style: Theme.of(context).textTheme.titleLarge,
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
+
               const SizedBox(height: 8),
+
               if (needsMarking.isEmpty) const Text('All caught up.'),
+
               for (final c in needsMarking)
                 ClassCard(
                   schoolClass: c,
@@ -75,6 +88,7 @@ class _AdminHomePageState extends State<AdminHomePage> {
           );
         },
       ),
+
       bottomNavigationBar: const BottomBar.admin(currentIndex: 0),
     );
   }
@@ -94,7 +108,16 @@ class _StatTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(
             children: [
-              Text('$value', style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                '$value',
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 4),
+
               Text(label, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),

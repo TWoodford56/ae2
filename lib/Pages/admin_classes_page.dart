@@ -39,12 +39,14 @@ class _AdminClassesPageState extends State<AdminClassesPage> {
           const LogoutButton(),
         ],
       ),
+
       body: AsyncBody<List<SchoolClass>>(
         future: _classes,
         builder: (context, classes) {
           if (classes.isEmpty) {
             return const Center(child: Text('You do not own any classes yet.'));
           }
+
           return ListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: classes.length,
@@ -55,6 +57,7 @@ class _AdminClassesPageState extends State<AdminClassesPage> {
           );
         },
       ),
+
       bottomNavigationBar: const BottomBar.admin(currentIndex: 1),
     );
   }
@@ -79,13 +82,25 @@ class ClassCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = schoolClass.students.length;
     final students = '$size student${size == 1 ? '' : 's'}';
+
     return Card(
       child: ListTile(
-        title: Text(schoolClass.name),
+        leading: Icon(
+          Icons.school,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+
+        title: Text(
+          schoolClass.name,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+
         subtitle: Text(
           toMark == null ? students : '$students  |  $toMark to mark',
         ),
+
         trailing: const Icon(Icons.chevron_right),
+
         onTap: onTap,
       ),
     );

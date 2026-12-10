@@ -1,4 +1,3 @@
-import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 
 // Route names for the admin tabs.
@@ -32,20 +31,17 @@ class BottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return BottomNavigationBar(
       currentIndex: currentIndex,
-      //use colour to have a visual queue of which tab you are on
-      selectedItemColor: AppColours.navSelected,
-      unselectedItemColor: AppColours.navUnselected,
+
       items: const <BottomNavigationBarItem>[
-        //3 possible tabs with icons
         BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-        BottomNavigationBarItem(icon: Icon(Icons.save), label: 'Tasks'),
+        BottomNavigationBarItem(icon: Icon(Icons.assignment), label: 'Tasks'),
         BottomNavigationBarItem(
           icon: Icon(Icons.calendar_month),
           label: 'Calendar',
         ),
       ],
+
       onTap: (index) {
-        //when tapped switch to relevant page
         if (index == currentIndex) return;
         Navigator.pushReplacementNamed(context, _routes[index]);
       },

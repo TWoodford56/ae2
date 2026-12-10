@@ -4,8 +4,8 @@ import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/Pages/task_details.dart';
 import 'package:ae2/helpers/helpers.dart';
 import 'package:ae2/models/task.dart';
-import 'package:ae2/theme/app_colours.dart';
 import 'package:ae2/providers/task_provider.dart';
+import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -150,8 +150,6 @@ class _calendarState extends State<calendar> {
         padding: const EdgeInsets.all(12),
         children: [
           Card(
-            color: AppColours.surface,
-            elevation: 0,
             child: TableCalendar<Task>(
               firstDay: DateTime(2000, 1, 1),
               lastDay: DateTime(2100, 12, 31),
@@ -181,6 +179,7 @@ class _calendarState extends State<calendar> {
                   color: primary,
                   shape: BoxShape.circle,
                 ),
+                selectedTextStyle: const TextStyle(color: AppColours.surface),
               ),
 
               eventLoader: (day) {
@@ -234,7 +233,8 @@ class _calendarState extends State<calendar> {
 
           Text(
             'Tasks due on ${_dateLabel(_selectedDay)}',
-            style: Theme.of(context).textTheme.titleLarge,
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 8),
@@ -243,8 +243,6 @@ class _calendarState extends State<calendar> {
 
           for (final task in selectedTasks)
             Card(
-              color: AppColours.surface,
-              elevation: 0,
               child: ListTile(
                 leading: Icon(
                   Icons.assignment,

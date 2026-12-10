@@ -24,18 +24,20 @@ class _tasksState extends State<tasks> {
 
   Widget _sectionHeader(BuildContext context, String title, int count) {
     final isCollapsed = _collapsed.contains(title);
+
     return InkWell(
       onTap: () => setState(() {
         isCollapsed ? _collapsed.remove(title) : _collapsed.add(title);
       }),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
         child: Row(
           children: [
             Expanded(
               child: Text(
                 '$title ($count)',
-                style: Theme.of(context).textTheme.titleLarge,
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
             Icon(isCollapsed ? Icons.expand_more : Icons.expand_less),
@@ -48,24 +50,33 @@ class _tasksState extends State<tasks> {
   @override
   Widget build(BuildContext context) {
     final taskData = Provider.of<TaskProvider>(context);
+
     return Scaffold(
       appBar: AppBar(title: Text('Tasks')),
+
       body: ListView(
+        padding: const EdgeInsets.all(16),
         children: [
           _sectionHeader(context, 'Due', taskData.dueList.length),
+
           if (!_collapsed.contains('Due'))
             for (final task in taskData.dueList)
               TaskCard(task: task, helpers: Helpers()),
+
           _sectionHeader(context, 'Overdue', taskData.overdueList.length),
+
           if (!_collapsed.contains('Overdue'))
             for (final task in taskData.overdueList)
               TaskCard(task: task, helpers: Helpers()),
+
           _sectionHeader(context, 'Submitted', taskData.submittedList.length),
+
           if (!_collapsed.contains('Submitted'))
             for (final task in taskData.submittedList)
               TaskCard(task: task, helpers: Helpers()),
         ],
       ),
+
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.push(
           context,
@@ -74,6 +85,7 @@ class _tasksState extends State<tasks> {
         icon: const Icon(Icons.add),
         label: const Text('Add task'),
       ),
+
       bottomNavigationBar: const BottomBar(currentIndex: 1),
     );
   }

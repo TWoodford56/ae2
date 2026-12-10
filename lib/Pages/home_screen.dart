@@ -2,8 +2,8 @@ import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/components/logout_button.dart';
 import 'package:ae2/components/task_card.dart';
 import 'package:ae2/helpers/helpers.dart';
-import 'package:ae2/models/task.dart';
 import 'package:ae2/theme/app_colours.dart';
+import 'package:ae2/models/task.dart';
 import 'package:flutter/material.dart';
 import 'package:ae2/providers/task_provider.dart';
 import 'package:provider/provider.dart';
@@ -43,7 +43,11 @@ class _homeState extends State<home> {
       child: Row(
         children: [
           Expanded(
-            child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+            child: Text(
+              title,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold),
+            ),
           ),
           if (trailing != null)
             Text(trailing, style: Theme.of(context).textTheme.bodySmall),
@@ -57,6 +61,7 @@ class _homeState extends State<home> {
     final taskData = Provider.of<TaskProvider>(context);
     final overdue = _sorted(taskData.overdueList);
     final upcoming = _sorted(taskData.dueList);
+
     //both lists are sorted by date, so the first items are the most pressing:
     //the longest overdue and the soonest due
     final shownOverdue = overdue.take(_sectionLimit).toList();
@@ -74,6 +79,7 @@ class _homeState extends State<home> {
           const LogoutButton(),
         ],
       ),
+
       //pull down to refresh as well as the button
       body: RefreshIndicator(
         onRefresh: () => taskData.loadTasks(context),
@@ -123,8 +129,10 @@ class _homeState extends State<home> {
                   ? 'Showing $_sectionLimit of ${upcoming.length}'
                   : null,
             ),
+
             if (shownUpcoming.isEmpty)
               const _EmptyState(message: 'Nothing due. You are all caught up!'),
+
             for (final task in shownUpcoming)
               TaskCard(task: task, helpers: Helpers()),
           ],
@@ -135,7 +143,7 @@ class _homeState extends State<home> {
   }
 }
 
-//a coloured summary box showing a count for one task status
+//a summary box showing a count for one task status
 class _StatTile extends StatelessWidget {
   const _StatTile({
     required this.label,
@@ -153,22 +161,24 @@ class _StatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Card(
-        elevation: 0,
-        color: colour.withValues(alpha: 0.12),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
           side: BorderSide(color: colour, width: 1.5),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(
             children: [
-              Icon(icon, color: colour, size: 18),
+              Icon(icon, color: colour, size: 24),
+
+              const SizedBox(height: 4),
+
               Text(
                 '$value',
-                style: Theme.of(context).textTheme.titleMedium
+                style: Theme.of(context).textTheme.headlineSmall
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
+
               Text(label, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),

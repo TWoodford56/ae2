@@ -7,6 +7,7 @@ import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/components/logout_button.dart';
 import 'package:ae2/models/admin_models.dart';
 import 'package:ae2/services/admin_api.dart';
+import 'package:ae2/theme/app_colours.dart';
 
 typedef _Deadline = ({SchoolClass schoolClass, Assignment assignment});
 
@@ -33,6 +34,8 @@ class _AdminCalendarPageState extends State<AdminCalendarPage> {
 
   @override
   Widget build(BuildContext context) {
+    final primary = Theme.of(context).colorScheme.primary;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Calendar'),
@@ -41,51 +44,127 @@ class _AdminCalendarPageState extends State<AdminCalendarPage> {
           const LogoutButton(),
         ],
       ),
+
       body: AsyncBody<AdminOverview>(
         future: _overview,
         builder: (context, overview) {
           final selected = _deadlinesOn(_selectedDay, overview);
+
           return ListView(
             padding: const EdgeInsets.all(12),
             children: [
               Card(
-                elevation: 0,
                 child: TableCalendar<_Deadline>(
                   firstDay: DateTime(2000),
                   lastDay: DateTime(2100, 12, 31),
                   focusedDay: _focusedDay,
                   calendarFormat: _format,
+
                   availableCalendarFormats: const {
                     CalendarFormat.month: 'Month',
                     CalendarFormat.twoWeeks: '2 weeks',
                     CalendarFormat.week: 'Week',
                   },
+
+                  rowHeight: 48,
+
                   headerStyle: const HeaderStyle(
                     titleCentered: true,
                     formatButtonShowsNext: false,
                   ),
+
+                  calendarStyle: CalendarStyle(
+                    todayDecoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: primary),
+                    ),
+                    todayTextStyle: TextStyle(color: primary),
+                    selectedDecoration: BoxDecoration(
+                      color: primary,
+                      shape: BoxShape.circle,
+                    ),
+                    selectedTextStyle: const TextStyle(
+                      color: AppColours.surface,
+                    ),
+                  ),
+
                   eventLoader: (day) => _deadlinesOn(day, overview),
+
+                  calendarBuilders: CalendarBuilders<_Deadline>(
+                    prioritizedBuilder: (context, day, focusedDay) {
+                      if (_deadlinesOn(day, overview).isEmpty) {
+                        return null;
+                      }
+
+                      final selected = isSameDay(day, _selectedDay);
+                      final today = isSameDay(day, DateTime.now());
+
+                      return Center(
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: selected || today
+                                  ? primary
+                                  : AppColours.transparent,
+                              width: selected ? 2 : 1,
+                            ),
+                          ),
+                          child: Center(
+                            child: Container(
+                              width: 32,
+                              height: 32,
+                              decoration: const BoxDecoration(
+                                color: AppColours.adminEvent,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Center(child: Text(day.day.toString())),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+
+                    markerBuilder: (context, day, events) {
+                      return const SizedBox.shrink();
+                    },
+                  ),
+
                   selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+
                   onDaySelected: (selectedDay, focusedDay) => setState(() {
                     _selectedDay = selectedDay;
                     _focusedDay = focusedDay;
                   }),
+
                   onFormatChanged: (format) => setState(() => _format = format),
+
                   onPageChanged: (focusedDay) => _focusedDay = focusedDay,
                 ),
               ),
+
               const SizedBox(height: 16),
+
               Text(
                 'Due on ${_selectedDay.day}/${_selectedDay.month}/${_selectedDay.year}',
-                style: Theme.of(context).textTheme.titleLarge,
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
+
               const SizedBox(height: 8),
+
               if (selected.isEmpty)
                 const Text('No assignments due on this date.'),
+
               for (final d in selected)
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.assignment),
+                    leading: const Icon(
+                      Icons.assignment,
+                      color: AppColours.adminEvent,
+                    ),
                     title: Text(d.assignment.title),
                     subtitle: Text(d.schoolClass.name),
                     trailing: const Icon(Icons.chevron_right),
@@ -102,6 +181,7 @@ class _AdminCalendarPageState extends State<AdminCalendarPage> {
           );
         },
       ),
+
       bottomNavigationBar: const BottomBar.admin(currentIndex: 2),
     );
   }

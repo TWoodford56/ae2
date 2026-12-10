@@ -1,11 +1,9 @@
 import 'package:ae2/models/task.dart';
 import 'package:ae2/Pages/task_details.dart';
-import 'package:ae2/theme/app_colours.dart';
 import 'package:flutter/material.dart';
 import 'package:ae2/helpers/helpers.dart';
 
 class TaskCard extends StatelessWidget {
-  //constructor
   const TaskCard({
     super.key,
     required this.task,
@@ -13,7 +11,6 @@ class TaskCard extends StatelessWidget {
     required this.helpers,
   });
 
-  //key variables
   final Task task;
   final bool isDetails;
   final Helpers helpers;
@@ -21,39 +18,54 @@ class TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final outline = helpers.colourSelect(task);
+    final status = helpers.taskSort(task);
+
     return Card(
-      color: AppColours.surface,
-      elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: outline, width: 4),
+        side: BorderSide(color: outline, width: 2),
       ),
+
       child: ExpansionTile(
         shape: const Border(),
         collapsedShape: const Border(),
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(task.title),
-            Text("${task.marksacheived.toString()}/${task.marksavailable}"),
-          ],
+
+        title: Text(
+          task.title,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
+
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Due Date: ${task.duedate}"),
-            Text("Course: ${task.course}"),
+            Text('Due Date: ${task.duedate}'),
+
+            if (task.course.trim().isNotEmpty) Text('Course: ${task.course}'),
+
+            Text(task.isPersonal ? 'Personal task · $status' : status),
+
+            if (!task.isPersonal)
+              Text(
+                task.marked == 'True'
+                    ? 'Grade: ${task.marksacheived}/${task.marksavailable}'
+                    : 'Not graded',
+              ),
           ],
         ),
+
         leading: CircleAvatar(
-          child: const Icon(Icons.assignment),
           backgroundColor: outline,
+          child: Icon(
+            task.isPersonal ? Icons.edit_note : Icons.assignment,
+            color: Colors.black87,
+          ),
         ),
+
         children: [
-          Container(
-            alignment: Alignment.center,
-            padding: EdgeInsets.only(left: 75),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 RichText(
                   text: TextSpan(
@@ -64,23 +76,23 @@ class TaskCard extends StatelessWidget {
                         style: Theme.of(context).textTheme.labelLarge!
                             .copyWith(fontWeight: FontWeight.bold),
                       ),
-                      TextSpan(text: '${task.description}:'),
+                      TextSpan(text: task.description),
                     ],
                   ),
                 ),
-                isDetails
-                    ? Text("")
-                    : TextButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => TaskDetails(task: task),
-                            ),
-                          );
-                        },
-                        child: Text('Read More'),
-                      ),
+
+                if (!isDetails)
+                  TextButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => TaskDetails(task: task),
+                        ),
+                      );
+                    },
+                    child: const Text('Read More'),
+                  ),
               ],
             ),
           ),

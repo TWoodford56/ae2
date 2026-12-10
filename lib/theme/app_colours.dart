@@ -4,8 +4,8 @@ class AppColours {
   AppColours._();
 
   // Brand
-  static const Color seed = Colors.indigo;
-  static const Color primary = Color(0xFF7188C4);
+  static const Color seed = Color(0xFF39478F);
+  static const Color primary = seed;
 
   // Task status
   static const Color due = Color(0xFF7188C4);
@@ -22,10 +22,11 @@ class AppColours {
   static const Color gradeMarked = Colors.green;
 
   // Navigation
-  static const Color navSelected = Colors.blueAccent;
-  static const Color navUnselected = Colors.grey;
+  static const Color navSelected = primary;
+  static const Color navUnselected = Color(0xFF616575);
 
   // Surfaces
-  static const Color surface = Color(0xFFFFFFFF);
+  static const Color background = Color(0xFFE9EAF6);
+  static const Color surface = Colors.white;
   static const Color transparent = Colors.transparent;
 }

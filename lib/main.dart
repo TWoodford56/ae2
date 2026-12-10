@@ -32,7 +32,51 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Tutorly',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: AppColours.seed)),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColours.seed,
+          primary: AppColours.primary,
+          onPrimary: AppColours.surface,
+        ),
+
+        scaffoldBackgroundColor: AppColours.background,
+
+        appBarTheme: const AppBarThemeData(
+          backgroundColor: AppColours.primary,
+          foregroundColor: AppColours.surface,
+          surfaceTintColor: AppColours.transparent,
+        ),
+
+        cardTheme: const CardThemeData(
+          color: AppColours.surface,
+          elevation: 0,
+          surfaceTintColor: AppColours.transparent,
+        ),
+
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+          backgroundColor: AppColours.surface,
+          selectedItemColor: AppColours.navSelected,
+          unselectedItemColor: AppColours.navUnselected,
+        ),
+
+        floatingActionButtonTheme: const FloatingActionButtonThemeData(
+          backgroundColor: AppColours.primary,
+          foregroundColor: AppColours.surface,
+        ),
+
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColours.primary,
+            foregroundColor: AppColours.surface,
+          ),
+        ),
+
+        inputDecorationTheme: const InputDecorationThemeData(
+          filled: true,
+          fillColor: AppColours.surface,
+          border: OutlineInputBorder(),
+        ),
+      ),
       initialRoute: '/',
       routes: {
         '/home': ((context) => home()),

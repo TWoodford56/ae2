@@ -59,6 +59,7 @@ class _GradeDialogState extends State<GradeDialog> {
   void initState() {
     super.initState();
     final s = widget.submission;
+
     // Pre-fill with the existing grade so re-marking is an edit.
     _marks = TextEditingController(text: s.marked ? '${s.marksAchieved}' : '');
     _feedback = TextEditingController(text: s.feedback);
@@ -84,6 +85,7 @@ class _GradeDialogState extends State<GradeDialog> {
       _error = null;
       _saving = true;
     });
+
     try {
       await AdminApi.saveGrade(
         classId: widget.classId,
@@ -93,9 +95,11 @@ class _GradeDialogState extends State<GradeDialog> {
         feedback: _feedback.text.trim(),
         comments: _comments.text.trim(),
       );
+
       if (mounted) Navigator.pop(context, true);
     } on Exception {
       if (!mounted) return;
+
       setState(() {
         _saving = false;
         _error = 'Save failed (check your permissions)';
@@ -107,6 +111,7 @@ class _GradeDialogState extends State<GradeDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text('${widget.assignment.title} - ${widget.studentEmail}'),
+
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -118,11 +123,17 @@ class _GradeDialogState extends State<GradeDialog> {
                 labelText: 'Marks (out of $_maxMarks)',
               ),
             ),
+
+            const SizedBox(height: 12),
+
             TextField(
               controller: _feedback,
               maxLines: 4,
               decoration: const InputDecoration(labelText: 'Feedback'),
             ),
+
+            const SizedBox(height: 12),
+
             TextField(
               controller: _comments,
               maxLines: 2,
@@ -130,6 +141,7 @@ class _GradeDialogState extends State<GradeDialog> {
                 labelText: 'Additional comments',
               ),
             ),
+
             if (_error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
@@ -141,11 +153,13 @@ class _GradeDialogState extends State<GradeDialog> {
           ],
         ),
       ),
+
       actions: [
         TextButton(
           onPressed: _saving ? null : () => Navigator.pop(context, false),
           child: const Text('Cancel'),
         ),
+
         ElevatedButton(
           onPressed: _saving ? null : _save,
           child: const Text('Save'),
