@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ae2/components/bottom_bar.dart';
 import 'package:ae2/services/auth_services.dart';
 
 class LoginPage extends StatefulWidget {
@@ -19,8 +20,8 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  bool _isLoading = false;
   Future<void> _login() async {
+    bool _isLoading = false;
     final email = _usernameController.text.trim();
     final password = _passwordController.text;
     if (email.isEmpty || password.isEmpty) return;
@@ -31,7 +32,9 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => _isLoading = false);
 
     if (ok) {
-      Navigator.of(context).pushReplacementNamed('/home');
+      Navigator.of(context).pushReplacementNamed(
+        AuthService.role == 'admin' ? AdminRoutes.home : '/home',
+      );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Login failed. Check your credentials.')),

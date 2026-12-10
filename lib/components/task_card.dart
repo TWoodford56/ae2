@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:ae2/helpers/helpers.dart';
 
 class TaskCard extends StatelessWidget {
+  //constructor
   const TaskCard({
     super.key,
     required this.task,
     this.isDetails = false,
     required this.helpers,
   });
+
+  //key variables
   final Task task;
   final bool isDetails;
   final Helpers helpers;
