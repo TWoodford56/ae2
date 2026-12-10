@@ -93,7 +93,6 @@ class _GradeDialogState extends State<GradeDialog> {
         feedback: _feedback.text.trim(),
         comments: _comments.text.trim(),
       );
-      // The dialog may have been dismissed while the request ran.
       if (mounted) Navigator.pop(context, true);
     } on Exception {
       if (!mounted) return;
