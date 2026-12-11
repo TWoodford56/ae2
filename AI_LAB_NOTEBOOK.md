@@ -127,4 +127,4 @@ UT-08 Personal task is correctly converted into JSON for storage
 
 ### Evidence of Successful Unit Tests
 
-![Unit test results](screenshots/unit_tests.png)
+![Unit test results](screenshots/unit_tests_expanded.png)
