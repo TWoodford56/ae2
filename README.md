@@ -52,16 +52,19 @@ open -a Simulator
 flutter run
 ```
 
-## Test User Profiles
-# Admin:
-|Username | Password |
-|palmer.c@northeastern.edu| chelsea |
-|woodford.t@northeastern.edu| 12345678|
+# Test User Profiles
+## Admin:
+| Username | Password |
+|------|---------|
+| palmer.c@northeastern.edu | chelsea |
+| woodford.t@northeastern.edu | 12345678 |
 
-# Student
-|abc@northeastern.edu| abcdefg |
-|middleton.j@northeastern.edu| romford |
-|mapman.o@northeastern.edu| newyork |
-|kelvin.k@northeastern.edu| portugal |
-|abbate.l@northeastern.edu| Abbate |
+## Student
+| Username | Password |
+|------|---------|
+| abc@northeastern.edu | abcdefg |
+| middleton.j@northeastern.edu | romford |
+| mapman.o@northeastern.edu | newyork |
+| kelvin.k@northeastern.edu | portugal |
+| abbate.l@northeastern.edu | Abbate |
 
